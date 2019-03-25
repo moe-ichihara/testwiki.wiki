@@ -1,6 +1,6 @@
 手動で設定する場合は、[ProjectSettings] > [TARGETS] > [Build Phases] > [Link Binary With Libraries] にフレームワークを追加します。
 
-## maio の必須フレームワーク（maio iOS SDK v1.4.5 時点）
+### maio の必須フレームワーク（maio iOS SDK v1.4.5 時点）
 
 #### フレームワーク
 * AdSupport
@@ -17,7 +17,7 @@
 
 * zlib
 
-## 補足
+### 補足
 
 なお、[ProjectSettings] > [TARGETS] > [Build Settings] > [Link Frameworks Automatically] が YES になっている場合は追加する必要はありません。
 ※デフォルトでは YES に設定されています。
