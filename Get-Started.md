@@ -51,8 +51,9 @@
 ![](https://github.com/imobile-maio/maio-iOS-SDK/blob/wiki/doc/images/_4.png)
 
 以上でSDKの追加は完了です。
-maioで必要なフレームワークはXcodeのビルド設定で自動でリンクされますが
-手動で追加する方法は [こちら](https://github.com/moe-ichihara/testwiki/wiki/maioSDK-%E3%81%8C%E5%BF%85%E8%A6%81%E3%81%A8%E3%81%99%E3%82%8B%E3%83%95%E3%83%AC%E3%83%BC%E3%83%A0%E3%83%AF%E3%83%BC%E3%82%AF) をご参照ください。
+
+maioで必要なフレームワークはXcodeのビルド設定で自動でリンクされます。
+必要なフレームワークとライブラリは [こちら](https://github.com/moe-ichihara/testwiki/wiki/maioSDK-%E3%81%8C%E5%BF%85%E8%A6%81%E3%81%A8%E3%81%99%E3%82%8B%E3%83%95%E3%83%AC%E3%83%BC%E3%83%A0%E3%83%AF%E3%83%BC%E3%82%AF) をご参照ください。
 
 ## 2. 広告の表示方法
 以下は、「1. Xcode による SDK の設定」の手順が完了していることを前提とします。
