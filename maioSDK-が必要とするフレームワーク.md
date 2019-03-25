@@ -1,4 +1,4 @@
-[ProjectSettings] > [TARGETS] > [Build Phases] > [Link Binary With Libraries] にフレームワークを追加します。
+手動で設定する場合は、[ProjectSettings] > [TARGETS] > [Build Phases] > [Link Binary With Libraries] にフレームワークを追加します。
 
 ## maio の必須フレームワーク（maio iOS SDK v1.4.5 時点）
 
