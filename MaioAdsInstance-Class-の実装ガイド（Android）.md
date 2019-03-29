@@ -26,21 +26,21 @@ import jp.maio.sdk.android.MaioAds;
 import jp.maio.sdk.android.MaioAdsInstance;
 import jp.maio.sdk.android.MaioAdsListener;
 
-// maio から発行されるメディアID、ゾーンIDに差し替えてください。
-// メディアID、ゾーンIDはAdMobメディエーションで使用しているIDとは別のIDを使用してください。
+// maio から発行されるメディアID、ゾーンIDに差し替えてください
+// メディアID、ゾーンIDはAdMobメディエーションで使用しているIDとは別のIDを使用してください
 private final String MEDIA_ID = "DemoPublisherMediaForAndroid";
 private final String ZONE_ID = "DemoPublisherZoneForAndroid";
 
 private MaioAdsInstance maio;
 
-// AdMobのSDKを初期化します。
+// AdMobのSDKを初期化します
 MobileAds.initialize(this, "YOUR_ADMOB_APP_ID");
 
-// 例として動画リワード広告を初期化します。
+// 例として動画リワード広告を初期化します
 mRewardedVideoAd = MobileAds.getRewardedVideoAdInstance(this);
 mRewardedVideoAd.setRewardedVideoAdListener(this);
 
-// AdMobの動画をロードします。
+// AdMobの動画をロードします
 loadRewardedVideoAd();
 
 private void loadRewardedVideoAd() {
@@ -55,7 +55,7 @@ public void onRewardedVideoAdLoaded() {
     // 広告が表示可能ならトリガーを有効化
 }
 
-// maioを初期化します。
+// maioを初期化します
 maio = MaioAds.initWithNonDefaultMediaId(this, MEDIA_ID, new MaioAdsListener() {
     @Override
     //変更時の処理
@@ -97,17 +97,17 @@ import jp.maio.sdk.android.MaioAds;
 import jp.maio.sdk.android.MaioAdsInstance;
 import jp.maio.sdk.android.MaioAdsListener;
 
-// maio から発行されるメディアID、ゾーンIDに差し替えてください。
-// メディアID、ゾーンIDはSSPで使用しているIDとは別のIDを使用してください。
+// maio から発行されるメディアID、ゾーンIDに差し替えてください
+// メディアID、ゾーンIDはSSPで使用しているIDとは別のIDを使用してください
 private final String MEDIA_ID = "DemoPublisherMediaForAndroid";
 private final String ZONE_ID = "DemoPublisherZoneForAndroid";
 
 private MaioAdsInstance maio;
 
-// SSPのSDKを初期化します。
+// SSPのSDKを初期化します
 SSP.init();
 
-// SSPのSDKをロードします。
+// SSPのSDKをロードします
 SSP.load();
 
 // SSPのリスナー定義
@@ -115,7 +115,7 @@ public void SSPAdLoaded(String id) {
     // 広告が表示可能ならトリガーを有効化
 }
 
-// maioを初期化します。
+// maioを初期化します
 maio = MaioAds.initWithNonDefaultMediaId(this, MEDIA_ID, new MaioAdsListener() {
     @Override
     //変更時の処理
