@@ -43,6 +43,26 @@ maioSDK は SSP もしくはメディエーションサービス側で導入さ�
   
 - 以下は複数のメディアIDを MaioInstance Class で使用する場合の実装例です。
 
+
+この例では1つの ViewController が MaioDelegateの通知を受け、2つの MaioInstance を保持します。
+
+```objc
+// ViewController.h
+
+// Maio.frameworkをインポート
+#import <Maio/Maio.h>
+
+// デリゲートの設定を行います。
+// これによって、SDKからのイベント通知を取得することが可能になります。
+@interface ViewController : UIViewController <MaioDelegate>
+
+@property (nonatomic) MaioInstance *maioInstance;
+@property (nonatomic) MaioInstance *maioInstance2;
+
+@end
+```
+
+
 ```objc
 // AppDelegate.m
 
@@ -57,9 +77,6 @@ NSString * const MAIO_MEDIA_ID2 = @"DemoPublisherMedia2";
 
 - (BOOL) application: (UIApplication *) application didFinishLaunchingWithOptions: (NSDictionary *) launchOptions {
     ViewController *viewController = (ViewController *)self.window.rootViewController;
-
-    // 広告の配信テスト設定を行います。アプリをリリースする際にはコメントアウトして下さい。
-    [Maio setAdTestMode:YES];
     
     // MaioInstance Classの初期化を開始します。
     viewController.maioInstance = [Maio startWithNonDefaultMediaId:MAIO_MEDIA_ID delegate:viewController];
@@ -68,23 +85,6 @@ NSString * const MAIO_MEDIA_ID2 = @"DemoPublisherMedia2";
 }
 ```
 
-デリゲートの宣言を行います。
-
-```objc
-// ViewController.h
-
-// Maio.frameworkをインポート
-#import <Maio/Maio.h>
-
-// デリゲートの設定を行います。
-// これによって、SDKからのイベント通知を取得することが可能になります。
-@interface ViewController : UIViewController <MaioDelegate>
-
-@prppaty (nonatomic) MaioInstance *maioInstance;
-@prppaty (nonatomic) MaioInstance *maioInstance2;
-
-}
-```
 
 再生ボタンの実装と、動画再生後のリワードを付与する処理を宣言します。
 
