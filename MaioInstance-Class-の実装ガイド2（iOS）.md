@@ -165,9 +165,9 @@ AdMob メディエーションの maio 連携アダプターは複数のメデ�
 maioSDK を 1つ導入してください。maioSDK の導入方法は[こちら](https://github.com/imobile-maio/maio-Android-SDK/wiki/Project-Setup---Android-Studio)
 
 #### 5-2. 広告の表示方法
-2つ以上のメディアIDを使用する場合は、`initWithNonDefaultMediaId()` で初期化します。  
-既に`init()`で実装されている場合、既存のソースコードを変更する必要はありません。  
-2つめ以降のメディアIDで `initWithNonDefaultMediaId()` をお使いください。
+2つ以上のメディアIDを使用する場合は、`startWithNonDefaultMediaId:delegate:` で初期化します。  
+既に`startWithMediaId:delegate:`で実装されている場合、既存のソースコードを変更する必要はありません。  
+2つめ以降のメディアIDで `startWithNonDefaultMediaId:delegate:` をお使いください。
 
 この例では1つの ViewController が MaioDelegateの通知を受け、2つの MaioInstance を保持します。
 
@@ -276,4 +276,5 @@ NSString * const MAIO_ZONE_ID2 = @"DemoPublisherZone3";
 
 ## デリゲートについて
 
-リスナーの設定方法に関しては、[こちら](https://github.com/imobile-maio/maio-Android-SDK/wiki/Implementation)を参照ください。
+デリゲート使用時はゾーンIDを確認して、正しく実装を行ってください。  
+デリゲートの設定方法に関しては、[こちら](https://github.com/imobile-maio/maio-iOS-SDK/wiki/Get-Started)を参照ください。
