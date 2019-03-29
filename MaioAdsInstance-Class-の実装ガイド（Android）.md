@@ -1,43 +1,180 @@
-#### 例として、下記のような実装をする場合に参考になるガイドです。
-
-- SSP もしくはメディエーションサービスと maio を連携しながら、直接 maio も呼び出して使う場合
-- 複数の SSP もしくはメディエーションサービスで maio を使う場合
-- メディアID を1つのアプリで複数使う場合
-
-#### 導入のポイント
-
-- SSP もしくはメディエーションサービスにて maio を使用する場合、メディアIDはお使いになるアドプラットフォーム毎に作成する必要があります。
-- Get Started に記載された実装例は MaioAds Class を使用していますが、MaioAds Class で2つ以上のメディアIDを使用する事はできません。  
-複数のメディアIDを使う場合は、MaioAdsInstance Class を使用します。  
+## もくじ
+1. AdMob メディエーションで maio を連携 × maio 直実装　　※全パターン図を入れるかも
+2. SSP で maioを連携 × maio 直実装
+3. SSP で maioを連携 × AdMob メディエーションで maio を連携
+4. SSP1 で maioを連携 × SSP2 で maioを連携
+5. maio のメディアIDを2つ使用
 
 
-## 1. maioSDK の設定
-
-#### SSP もしくはメディエーションサービスと maio を連携しながら、直接 maio も呼び出して使う場合
-maioSDK は SSP もしくはメディエーションサービス側で導入されたものを使います。新しく maio を追加する必要はありません。
-
-#### 複数の SSP もしくはメディエーションサービスで maio を使う場合
-※SSP もしくはメディエーションサービスが MaioAdsInstance Class に対応していないと複数のアドプラットフォームにて maio は使用できません。
- 以下は MaioAdsInstance Class に対応している事を前提とします。  
-
-- 各アドプラットフォームの導入手順に従って maioSDK を導入してください。
-- maioSDK がプロジェクト内に複数存在しても使用するのはいずれか1つです。
-- プロジェクト内に複数の maioSDK を導入する場合は、同じ maioSDK バージョンをお使いください。  
-  maioSDK バージョンは、新しいバージョンをお使い頂く事をお勧めします。
-
-#### MaioInstance Class に対応しているメディエーション
-- AdMob メディエーション
-- 上記以外のメディエーションサービスもしくは SSP にて maio が正しく動作しない場合、各アドプラットフォームにお問い合わせください。
+## maio と提携しているアドプラットフォーム（連携パートナー）
+- Ad Generation
+- Adstir
+- アドフリくん
+- Geniee
+- viidle
+- fluct
+- AdMobメディエーション
+- Ironsourse
+- mopub
 
 
-## 3. 広告の表示方法
+## 1. AdMob メディエーションで maio を連携 × maio 直実装
 
-- SSP もしくはメディエーションサービスの maioSDK 導入方法につきましては、各アドプラットフォームの導入手順に従ってください。
-- maioSDK を直接使用する場合は、`initWithNonDefaultMediaId()` で初期化し、MaioAdsInstance Class を使ってください。  
-  ※AdMob メディエーションの場合、MaioAds Class の実装方法でも動作します。
-  Maio Class の実装方法は[Get Started](https://github.com/moe-ichihara/testwiki/wiki/Get-Started)をご参照ください。
-  
-- 以下は複数のメディアIDを MaioAdsInstance Class で使用する場合の実装例です。
+#### 1-1. maioSDK の設定
+maioSDK は AdMob メディエーションで導入されたものを使います。新しく maioSDK を追加する必要はありません。
+
+#### 1-2. 広告の表示方法
+AdMob メディエーション の実装方法につきましては、AdMob メディエーションのドキュメントをご確認ください。
+[スタートガイド（Android）](https://developers.google.com/admob/android/quick-start?hl=ja)
+[動画リワード広告](https://developers.google.com/admob/android/rewarded-video?hl=ja)
+[インタースティシャル広告](https://developers.google.com/admob/android/interstitial?hl=ja)
+[maio と AdMobメディエーションの連携](https://developers.google.com/admob/android/mediation/maio?hl=ja)
+
+
+```java
+// Maio.frameworkのインポート
+import jp.maio.sdk.android.FailNotificationReason;
+import jp.maio.sdk.android.MaioAds;
+import jp.maio.sdk.android.MaioAdsInstance;
+import jp.maio.sdk.android.MaioAdsListener;
+
+// maio から発行されるメディアID、ゾーンIDに差し替えてください。
+// メディアID、ゾーンIDはAdMobメディエーションで使用しているIDとは別のIDを使用してください。
+private final String MEDIA_ID = "DemoPublisherMediaForAndroid";
+private final String ZONE_ID = "DemoPublisherZoneForAndroid";
+
+private MaioAdsInstance maio;
+
+// AdMobのSDKを初期化します。
+MobileAds.initialize(this, "YOUR_ADMOB_APP_ID");
+
+// 例として動画リワード広告を初期化します。
+mRewardedVideoAd = MobileAds.getRewardedVideoAdInstance(this);
+mRewardedVideoAd.setRewardedVideoAdListener(this);
+
+// AdMobの動画をロードします。
+loadRewardedVideoAd();
+
+private void loadRewardedVideoAd() {
+    mRewardedVideoAd.loadAd("YOUR_ADMOB_AD_UNIT_ID",
+            new AdRequest.Builder().build());
+}
+
+// AdMobのリスナー定義
+@Override
+public void onRewardedVideoAdLoaded() {
+    Toast.makeText(this, "onRewardedVideoAdLoaded", Toast.LENGTH_SHORT).show();
+    // 広告が表示可能ならトリガーを有効化
+}
+
+// maioを初期化します。
+maio = MaioAds.initWithNonDefaultMediaId(this, MEDIA_ID, new MaioAdsListener() {
+    @Override
+    //変更時の処理
+    public void onChangedCanShow(String zoneId, boolean newValue) {
+        // 広告が表示可能ならトリガーを有効化
+    }
+    @Override
+    //再生終了時に呼ばれる処理
+    public void onFinishedAd(int playtime, boolean skipped, int duration, String zoneId) {
+        // ユーザへのリワード付与処理
+    }
+});
+
+// AdMobを表示する
+if (mRewardedVideoAd.isLoaded()) {
+    mRewardedVideoAd.show();
+}
+
+// maioを表示する
+if(Maio.canShow(ZONE_ID)){
+    Maio.show(ZONE_ID);
+}
+
+```
+
+
+## 2. SSP で maioを連携 × maio 直実装
+
+#### 2-1. maioSDK の設定
+maioSDK は SSPで導入されたものを使います。新しく maioSDK を追加する必要はありません。
+
+#### 2-2. 広告の表示方法
+SSP の実装方法につきましては、各アドプラットフォームのドキュメントをご確認ください。
+
+```java
+// Maio.frameworkのインポート
+import jp.maio.sdk.android.FailNotificationReason;
+import jp.maio.sdk.android.MaioAds;
+import jp.maio.sdk.android.MaioAdsInstance;
+import jp.maio.sdk.android.MaioAdsListener;
+
+// maio から発行されるメディアID、ゾーンIDに差し替えてください。
+// メディアID、ゾーンIDはSSPで使用しているIDとは別のIDを使用してください。
+private final String MEDIA_ID = "DemoPublisherMediaForAndroid";
+private final String ZONE_ID = "DemoPublisherZoneForAndroid";
+
+private MaioAdsInstance maio;
+
+// SSPのSDKを初期化します。
+SSP.init();
+
+// SSPのSDKをロードします。
+SSP.load();
+
+// SSPのリスナー定義
+public void SSPAdLoaded(String id) {
+    // 広告が表示可能ならトリガーを有効化
+}
+
+// maioを初期化します。
+maio = MaioAds.initWithNonDefaultMediaId(this, MEDIA_ID, new MaioAdsListener() {
+    @Override
+    //変更時の処理
+    public void onChangedCanShow(String zoneId, boolean newValue) {
+        // 広告が表示可能ならトリガーを有効化
+    }
+    @Override
+    //再生終了時に呼ばれる処理
+    public void onFinishedAd(int playtime, boolean skipped, int duration, String zoneId) {
+        // ユーザへのリワード付与処理
+    }
+});
+
+// SSPを表示する
+if (SSPAd.isLoaded()) {
+    SSPAd.show();
+}
+
+// maioを表示する
+if(Maio.canShow(ZONE_ID)){
+    Maio.show(ZONE_ID);
+}
+
+```
+
+
+## 3. SSP で maioを連携 × AdMob メディエーションで maio を連携
+AdMob メディエーションの maio 連携アダプターは複数のメディアIDにて maio が配信できるよう対応しており、仕様上は両方で maio が再生可能です。
+- 実装方法はSSP のAdMob メディエーションとの連携方法を参照ください。
+- SSP の実装方法につきましては、SSP のドキュメントをご確認ください。
+- AdMob メディエーション の実装方法につきましては、AdMob メディエーションのドキュメントをご確認ください。
+
+
+## 4. SSP1 で maioを連携 × SSP2 で maioを連携
+各 SSP　が複数のメディアIDにて maio が配信できるよう対応しているかどうか把握しておりません。
+各 SSP へお問い合わせください。
+
+
+## 5. maio のメディアIDを2つ使用
+
+#### 5-1. maioSDK の設定
+maioSDK を 1つ導入してください。maioSDK の導入方法は[こちら](https://github.com/imobile-maio/maio-Android-SDK/wiki/Project-Setup---Android-Studio)
+
+#### 5-2. 広告の表示方法
+2つ以上のメディアIDを使用する場合は、`initWithNonDefaultMediaId()` で初期化します。
+既にinit()で実装されている場合、既存のソースコードを変更する必要はありません。
+2つめ以降のメディアIDで `initWithNonDefaultMediaId()` をお使いください。
 
 ```java
 // Maio.frameworkのインポート
@@ -75,12 +212,12 @@ maio = MaioAds.initWithNonDefaultMediaId(this, MEDIA_ID, new MaioAdsListener() {
 });
 
 // 2つ目のメディアIDでMaioAdsInstance Classの初期化を開始します。
-maio = MaioAds.initWithNonDefaultMediaId(this, MEDIA_ID, new MaioAdsListener() {
+maio2 = MaioAds.initWithNonDefaultMediaId(this, MEDIA_ID2, new MaioAdsListener() {
     @Override
     //変更時の処理
     public void onChangedCanShow(String zoneId, boolean newValue) {
          // 広告が表示可能ならトリガーを有効化
-        if (zoneEid.equals(ZONE_ID)) {
+        if (zoneEid.equals(ZONE_ID2)) {
             btnMedia2Show.setEnabled(newValue);
         }
     }
@@ -102,10 +239,8 @@ if(Maio2.canShow(ZONE_ID2)){
 ```
 
 
-## 4. リスナーで各種イベントを受け取る
-
-  アプリにリスナーを設定することで、 SDK からのイベント通知を取得することが可能になります。  
-  リスナーの設定方法に関しては、「3. 広告の表示方法」を参照ください。
+## リスナーについて
+リスナーの設定方法に関しては、[こちら](https://github.com/imobile-maio/maio-Android-SDK/wiki/Implementation)を参照ください。
 
   - 広告表示準備完了時に呼ばれるメソッド
 
