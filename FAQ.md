@@ -64,3 +64,7 @@ SDK の初期化時には最初のクリエイティブをダウンロードす�
 
 ## ゾーンを指定して動画再生は可能でしょうか
 [showAtZoneId:](https://github.com/imobile-maio/maio-iOS-SDK/wiki/API-Reference#--showatzoneid) メソッドを使用する事で、ゾーンを指定して動画広告を再生する事が可能です。
+
+## 現在 maio を使用していますが、AdMobメディエーションと SSP でも maio を連携したところ、動画が再生できません
+maio を複数のアドプラットフォームにて使用する場合、実装を一部変更する必要があります。  
+[こちら](https://github.com/moe-ichihara/testwiki/wiki/MaioInstance-Class-%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88iOS%EF%BC%89) を参考に実装してください。  
