@@ -1,23 +1,30 @@
 ## もくじ
-1. AdMob メディエーションで maio を連携 × maio を直接利用
-2. SSP で maioを連携 × maio を直接利用
-3. SSP で maioを連携 × AdMob メディエーションで maio を連携
-4. SSP1 で maioを連携 × SSP2 で maioを連携
-5. maio の直接利用でメディアIDを2つ以上使用する
+1. [AdMob メディエーションで maio を連携 × maio を直接利用](https://github.com/moe-ichihara/testwiki/wiki/MaioAdsInstance-Class-%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88Android%EF%BC%89#1-admob-%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%A7-maio-%E3%82%92%E9%80%A3%E6%90%BA--maio-%E3%82%92%E7%9B%B4%E6%8E%A5%E5%88%A9%E7%94%A8)
+2. [SSP で maioを連携 × maio を直接利用](https://github.com/moe-ichihara/testwiki/wiki/MaioAdsInstance-Class-%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88Android%EF%BC%89#2-ssp-%E3%81%A7-maio-%E3%82%92%E9%80%A3%E6%90%BA--maio-%E3%82%92%E7%9B%B4%E6%8E%A5%E5%88%A9%E7%94%A8)
+3. [SSP で maioを連携 × AdMob メディエーションで maio を連携](https://github.com/moe-ichihara/testwiki/wiki/MaioAdsInstance-Class-%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88Android%EF%BC%89#3-ssp-%E3%81%A7-maio-%E3%82%92%E9%80%A3%E6%90%BA--admob-%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%A7-maio-%E3%82%92%E9%80%A3%E6%90%BA)
+4. [SSP1 で maioを連携 × SSP2 で maioを連携](https://github.com/moe-ichihara/testwiki/wiki/MaioAdsInstance-Class-%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88Android%EF%BC%89#4-ssp1-%E3%81%A7-maio%E3%82%92%E9%80%A3%E6%90%BA--ssp2-%E3%81%A7-maio%E3%82%92%E9%80%A3%E6%90%BA)
+5. [maio の直接利用でメディアIDを2つ以上使用する](https://github.com/moe-ichihara/testwiki/wiki/MaioAdsInstance-Class-%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88Android%EF%BC%89#5-maio-%E3%81%AE%E7%9B%B4%E6%8E%A5%E5%88%A9%E7%94%A8%E3%81%A7%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2id%E3%82%922%E3%81%A4%E4%BB%A5%E4%B8%8A%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B)
 
 
 ## 1. AdMob メディエーションで maio を連携 × maio を直接利用
+AdMob メディエーションで maio を配信する方法は、AdMob のドキュメントをご確認ください。
 
-#### 1-1. maioSDK の導入
-maioSDK は AdMob メディエーションで導入されたものを使います。新しく maioSDK を追加する必要はありません。
-
-#### 1-2. 広告の表示方法
-AdMob メディエーション の実装方法につきましては、AdMob メディエーションのドキュメントをご確認ください。  
+**AdMob の実装方法**
 - [スタートガイド](https://developers.google.com/admob/android/quick-start?hl=ja)  
 - [動画リワード広告](https://developers.google.com/admob/android/rewarded-video?hl=ja)  
 - [インタースティシャル広告](https://developers.google.com/admob/android/interstitial?hl=ja)  
-- [maio と AdMobメディエーションの連携](https://developers.google.com/admob/android/mediation/maio?hl=ja)  
 
+**AdMob メディエーションと maio の連携方法**
+- [maio と AdMobメディエーションの統合](https://developers.google.com/admob/android/mediation/maio?hl=ja)  
+
+以降は、AdMob メディエーションにて maio が配信できるプロジェクトに maio をメディエーション無しで直接呼び出して使用する為の手順です。
+
+### 1-1. maioSDK の導入
+[maio と AdMobメディエーションの統合](https://developers.google.com/admob/android/mediation/maio?hl=ja) の"Step 3: Import the maio SDK and adapter" にて maioSDK とアダプターを導入済みの場合、追加で maioSDK の導入は不要です。
+
+maioSDK は AdMob メディエーションで導入されたものを使います。新しく maioSDK を追加する必要はありません。
+
+### 1-2. 広告の表示方法
 
 ```java
 // Maio のインポート
@@ -35,13 +42,13 @@ import com.google.android.gms.ads.reward.RewardedVideoAd;
 private final String MEDIA_ID = "DemoPublisherMediaForAndroid";
 private final String ZONE_ID = "DemoPublisherZoneForAndroid";
 // AdMob から発行される App ID、広告ユニットID に差し替えてください
-private final String YOUR_ADMOB_APP_ID = "ca-app-pub-3940256099942544~1458002511";
-private final String YOUR_ADMOB_AD_UNIT_ID = "ca-app-pub-3940256099942544/1712485313";
+private final String ADMOB_APP_ID = "ca-app-pub-3940256099942544~1458002511";
+private final String ADMOB_AD_UNIT_ID = "ca-app-pub-3940256099942544/1712485313";
 
 private MaioAdsInstance maio;
 
 // AdMob を初期化します
-MobileAds.initialize(this, YOUR_ADMOB_APP_ID);
+MobileAds.initialize(this, ADMOB_APP_ID);
 
 // 例として動画リワード広告を初期化します
 mRewardedVideoAd = MobileAds.getRewardedVideoAdInstance(this);
@@ -51,7 +58,7 @@ mRewardedVideoAd.setRewardedVideoAdListener(this);
 loadRewardedVideoAd();
 
 private void loadRewardedVideoAd() {
-    mRewardedVideoAd.loadAd(YOUR_ADMOB_AD_UNIT_ID,
+    mRewardedVideoAd.loadAd(ADMOB_AD_UNIT_ID,
             new AdRequest.Builder().build());
 }
 
