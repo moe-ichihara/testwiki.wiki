@@ -389,4 +389,4 @@ NSString * const MAIO_ZONE_ID2 = @"DemoPublisherZone3";
 ## デリゲートについて
 
 デリゲート使用時はゾーンIDを確認して、正しく実装を行ってください。  
-デリゲートの設定方法に関しては、[こちら](https://github.com/imobile-maio/maio-iOS-SDK/wiki/Get-Started)を参照ください。
+デリゲートの設定方法に関しては、[こちら](https://github.com/imobile-maio/maio-iOS-SDK/wiki/Get-Started#3-%E3%83%87%E3%83%AA%E3%82%B2%E3%83%BC%E3%83%88%E3%81%A7%E5%90%84%E7%A8%AE%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%82%92%E5%8F%97%E3%81%91%E5%8F%96%E3%82%8B)を参照ください。
