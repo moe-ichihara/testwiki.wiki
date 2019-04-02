@@ -47,6 +47,7 @@ AdMob メディエーションで maio を配信する方法は、AdMob のド�
 @end
 ```
 
+初期化を行うコードを追加します。
 
 ```objc
 // AppDelegate.m
@@ -76,7 +77,6 @@ NSString * const ADMOB_APP_ID = @"ca-app-pub-3940256099942544~1458002511";
 
 }
 ```
-
 
 再生ボタンの実装と、動画再生後のリワードを付与する処理を実装します。
 
@@ -173,6 +173,7 @@ SSP の実装方法につきましては、各アドプラットフォームの�
 @end
 ```
 
+初期化を行うコードを追加します。
 
 ```objc
 // AppDelegate.m
@@ -197,7 +198,6 @@ NSString * const MAIO_MEDIA_ID = @"DemoPublisherMedia";
 
 }
 ```
-
 
 再生ボタンの実装と、動画再生後のリワードを付与する処理を実装します。
 
@@ -299,6 +299,7 @@ maioSDK は 1つ導入してください。
 @end
 ```
 
+初期化を行うコードを追加します。
 
 ```objc
 // AppDelegate.m
@@ -321,7 +322,6 @@ NSString * const MAIO_MEDIA_ID2 = @"DemoPublisherMedia2";
 
 }
 ```
-
 
 再生ボタンの実装と、動画再生後のリワードを付与する処理を実装します。
 
