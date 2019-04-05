@@ -33,15 +33,12 @@ AdMob メディエーションで maio を配信する方法は、AdMob のド�
 ```objc
 // ViewController.h
 
-// Maio をインポート
 #import <Maio/Maio.h>
-// GoogleMobileAds をインポート
 #import <GoogleMobileAds/GoogleMobileAds.h>
 
-// maio のデリゲートの設定を行います
-// これによって、maioSDK からのイベント通知を取得することが可能になります
 @interface ViewController : UIViewController <MaioDelegate>
 
+// 
 @property (nonatomic) MaioInstance *maioInstance;
 
 @end
@@ -52,9 +49,7 @@ AdMob メディエーションで maio を配信する方法は、AdMob のド�
 ```objc
 // AppDelegate.m
 
-// Maio.framework をインポート
 #import <Maio/Maio.h>
-// GoogleMobileAds をインポート
 #import <GoogleMobileAds/GoogleMobileAds.h>
 
 // ... 略 ...
@@ -118,8 +113,8 @@ NSString * const ADMOB_AD_UNIT_ID = @"ca-app-pub-3940256099942544/1712485313";
   // 広告が表示可能ならトリガーを有効化
 }
 
-// 広告表示完了時に呼び出すデリゲートを設定します  
-// これによって、maioSDK からのイベント通知を取得することが可能になります  
+// 広告表示完了時に呼び出すデリゲートを設定します
+// これによって、maioSDK からのイベント通知を取得することが可能になります
 // 本メソッドは、ユーザが動画を見終わった直後に呼び出されます  
 // ”skipped”が”NO”であれば最後まで動画が再生された事を示しますので、  
 // その際にユーザに報酬を付与する事が可能になります  
@@ -161,11 +156,8 @@ SSP の実装方法につきましては、各アドプラットフォームの�
 ```objc
 // ViewController.h
 
-// Maio をインポート
 #import <Maio/Maio.h>
 
-// maio のデリゲートの設定を行います
-// これによって、maioSDK からのイベント通知を取得することが可能になります
 @interface ViewController : UIViewController <MaioDelegate>
 
 @property (nonatomic) MaioInstance *maioInstance;
@@ -178,7 +170,6 @@ SSP の実装方法につきましては、各アドプラットフォームの�
 ```objc
 // AppDelegate.m
 
-// Maio をインポート
 #import <Maio/Maio.h>
 
 // ... 略 ...
@@ -229,8 +220,7 @@ NSString * const MAIO_ZONE_ID = @"DemoPublisherZone";
     }
 }
 
-// 広告表示完了時に呼び出すデリゲートを設定します  
-// これによって、maioSDK からのイベント通知を取得することが可能になります  
+// 広告表示完了時に呼び出すデリゲートを設定します
 // 本メソッドは、ユーザが動画を見終わった直後に呼び出されます  
 // ”skipped”が”NO”であれば最後まで動画が再生された事を示しますので、  
 // その際にユーザに報酬を付与する事が可能になります  
@@ -287,11 +277,8 @@ maioSDK は 1つ導入してください。
 ```objc
 // ViewController.h
 
-// Maio をインポート
 #import <Maio/Maio.h>
 
-// デリゲートの設定を行います  
-// これによって、maioSDK からのイベント通知を取得することが可能になります
 @interface ViewController : UIViewController <MaioDelegate>
 
 @property (nonatomic) MaioInstance *maioInstance;
@@ -304,7 +291,6 @@ maioSDK は 1つ導入してください。
 ```objc
 // AppDelegate.m
 
-// Maio をインポート
 #import <Maio/Maio.h>
 
 // ... 略 ...
