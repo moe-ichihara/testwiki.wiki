@@ -20,11 +20,11 @@ AdMob メディエーションで maio を配信する方法は、AdMob のド�
 
 以降は、AdMob メディエーションにて maio が配信できるプロジェクトに maio をメディエーション無しで直接呼び出して使用する為の手順です。
 
-### 1-1. maioSDK の導入
-[maio と AdMobメディエーションの統合](https://developers.google.com/admob/ios/mediation/maio?hl=ja) の "Step 3: Import the maio SDK and adapter" にて maioSDK とアダプターを導入済みの場合、追加で maioSDK の導入は不要です。  
+### 1-1. maio SDK の導入
+[maio と AdMobメディエーションの統合](https://developers.google.com/admob/ios/mediation/maio?hl=ja) の "Step 3: Import the maio SDK and adapter" にて maio SDK とアダプターを導入済みの場合、追加で maio SDK の導入は不要です。  
 
 ### 1-2. 広告の表示方法
-※AdMob メディエーションと maio を併用する場合、maioSDK v1.3.0 以降、メディアID を分けずに使用できます。**（※iOSのみ）**  
+※AdMob メディエーションと maio を併用する場合、maio SDK v1.3.0 以降、メディアID を分けずに使用できます。**（※iOSのみ）**  
 
 **ゾーンを複数使用する場合は、再生時やデリゲート使用時にゾーンIDを確認して実装するようにしてください。**
 
@@ -56,7 +56,6 @@ AdMob メディエーションで maio を配信する方法は、AdMob のド�
 
 // maio から発行されるメディアIDに差し替えてください
 // メディアID は AdMob メディエーションで使用しているID と同じものを使用できます
-// ゾーンID は 新しく作成してください
 NSString * const MAIO_MEDIA_ID = @"DemoPublisherMedia";
 // AdMob から発行される App ID に差し替えてください
 NSString * const ADMOB_APP_ID = @"ca-app-pub-3940256099942544~1458002511";
@@ -85,6 +84,7 @@ NSString * const ADMOB_APP_ID = @"ca-app-pub-3940256099942544~1458002511";
 // ... 略 ...
 
 // maio から発行されるゾーンID に差し替えてください
+// ゾーンID は AdMob メディエーションで使用しているID とは別に新しく作成してください
 NSString * const MAIO_ZONE_ID = @"DemoPublisherZone";
 // AdMob から発行される広告ユニットID に差し替えてください
 NSString * const ADMOB_AD_UNIT_ID = @"ca-app-pub-3940256099942544/1712485313";
@@ -120,7 +120,7 @@ NSString * const ADMOB_AD_UNIT_ID = @"ca-app-pub-3940256099942544/1712485313";
 }
 
 // 広告表示完了時に呼び出すデリゲートを設定します
-// これによって、maioSDK からのイベント通知を取得することが可能になります
+// これによって、maio SDK からのイベント通知を取得することが可能になります
 // 本メソッドは、ユーザが動画を見終わった直後に呼び出されます  
 // ”skipped”が”NO”であれば最後まで動画が再生された事を示しますので、  
 // その際にユーザに報酬を付与する事が可能になります  
@@ -150,8 +150,8 @@ NSString * const ADMOB_AD_UNIT_ID = @"ca-app-pub-3940256099942544/1712485313";
 
 ## 2. SSP で maio を連携 × maio を直接利用
 
-### 2-1. maioSDK の導入
-maioSDK は SSPで導入されたものを使います。新しく maioSDK を追加する必要はありません。
+### 2-1. maio SDK の導入
+maio SDK は SSPで導入されたものを使います。新しく maio SDK を追加する必要はありません。
 
 ### 2-2. 広告の表示方法
 SSP の実装方法につきましては、各アドプラットフォームのドキュメントをご確認ください。  
@@ -272,8 +272,8 @@ AdMob メディエーションの maio 連携アダプターは複数のメデ�
 
 ## 5. maio の直接利用でメディアIDを2つ以上使用する
 
-### 5-1. maioSDK の導入
-maioSDK は 1つ導入してください。
+### 5-1. maio SDK の導入
+maio SDK は 1つ導入してください。
 - CocoaPodsで導入する場合は[こちら](https://github.com/imobile-maio/maio-iOS-SDK#quick-start)　　
 - 手動で導入する場合は[こちら](https://github.com/imobile-maio/maio-iOS-SDK/wiki/Get-Started#12-sdk-%E3%82%92%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%81%AB%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B)
 
@@ -353,7 +353,7 @@ NSString * const MAIO_ZONE_ID2 = @"DemoPublisherZone3";
 }
 
 // 広告表示完了時に呼び出すデリゲートを設定します
-// これによって、maioSDK からのイベント通知を取得することが可能になります
+// これによって、maio SDK からのイベント通知を取得することが可能になります
 // 本メソッドは、ユーザが動画を見終わった直後に呼び出されます  
 // ”skipped”が”NO”であれば最後まで動画が再生された事を示しますので、  
 // その際にユーザに報酬を付与する事が可能になります  
