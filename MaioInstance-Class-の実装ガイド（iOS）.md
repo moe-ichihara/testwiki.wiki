@@ -38,7 +38,7 @@ AdMob メディエーションで maio を配信する方法は、AdMob のド�
 
 @interface ViewController : UIViewController <MaioDelegate>
 
-// 
+// MaioInstanceを保持するためのプロパティを宣言します
 @property (nonatomic) MaioInstance *maioInstance;
 
 @end
@@ -52,7 +52,7 @@ AdMob メディエーションで maio を配信する方法は、AdMob のド�
 #import <Maio/Maio.h>
 #import <GoogleMobileAds/GoogleMobileAds.h>
 
-// ... 略 ...
+@implementation AppDelegate
 
 // maio から発行されるメディアIDに差し替えてください
 // メディアID は AdMob メディエーションで使用しているID と同じものを使用できます
@@ -71,6 +71,8 @@ NSString * const ADMOB_APP_ID = @"ca-app-pub-3940256099942544~1458002511";
     viewController.maioInstance = [Maio startWithNonDefaultMediaId:MAIO_MEDIA_ID delegate:viewController];
 
 }
+
+@end
 ```
 
 再生ボタンの実装と、動画再生後のリワードを付与する処理を実装します。
@@ -78,7 +80,7 @@ NSString * const ADMOB_APP_ID = @"ca-app-pub-3940256099942544~1458002511";
 ```objc
 // ViewController.m
 
-@implementation viewController
+@implementation ViewController
 
 // ... 略 ...
 
@@ -144,7 +146,7 @@ NSString * const ADMOB_AD_UNIT_ID = @"ca-app-pub-3940256099942544/1712485313";
 
 ## 2. SSP で maio を連携 × maio を直接利用
 
-### 2-1. maioSDK の設定
+### 2-1. maioSDK の導入
 maioSDK は SSPで導入されたものを使います。新しく maioSDK を追加する必要はありません。
 
 ### 2-2. 広告の表示方法
@@ -160,6 +162,7 @@ SSP の実装方法につきましては、各アドプラットフォームの�
 
 @interface ViewController : UIViewController <MaioDelegate>
 
+// MaioInstanceを保持するためのプロパティを宣言します
 @property (nonatomic) MaioInstance *maioInstance;
 
 @end
@@ -172,7 +175,7 @@ SSP の実装方法につきましては、各アドプラットフォームの�
 
 #import <Maio/Maio.h>
 
-// ... 略 ...
+@implementation AppDelegate
 
 // maio から発行されるメディアIDに差し替えてください
 // メディアID、ゾーンID は SSP で使用しているID とは別の ID を使用してください
@@ -188,6 +191,8 @@ NSString * const MAIO_MEDIA_ID = @"DemoPublisherMedia";
     viewController.maioInstance = [Maio startWithNonDefaultMediaId:MAIO_MEDIA_ID delegate:viewController];
 
 }
+
+@end
 ```
 
 再生ボタンの実装と、動画再生後のリワードを付与する処理を実装します。
@@ -195,7 +200,7 @@ NSString * const MAIO_MEDIA_ID = @"DemoPublisherMedia";
 ```objc
 // ViewController.m
 
-@implementation viewController
+@implementation ViewController
 
 // ... 略 ...
 
@@ -260,7 +265,7 @@ AdMob メディエーションの maio 連携アダプターは複数のメデ�
 
 ## 5. maio の直接利用でメディアIDを2つ以上使用する
 
-### 5-1. maioSDK の設定
+### 5-1. maioSDK の導入
 maioSDK は 1つ導入してください。
 - CocoaPodsで導入する場合は[こちら](https://github.com/imobile-maio/maio-iOS-SDK#quick-start)　　
 - 手動で導入する場合は[こちら](https://github.com/imobile-maio/maio-iOS-SDK/wiki/Get-Started#12-sdk-%E3%82%92%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%81%AB%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B)
@@ -281,6 +286,7 @@ maioSDK は 1つ導入してください。
 
 @interface ViewController : UIViewController <MaioDelegate>
 
+// MaioInstanceを保持するためのプロパティを宣言します
 @property (nonatomic) MaioInstance *maioInstance;
 
 @end
@@ -293,7 +299,7 @@ maioSDK は 1つ導入してください。
 
 #import <Maio/Maio.h>
 
-// ... 略 ...
+@implementation AppDelegate
 
 // maio から発行されるメディアIDに差し替えてください
 NSString * const MAIO_MEDIA_ID = @"DemoPublisherMedia";
@@ -307,6 +313,8 @@ NSString * const MAIO_MEDIA_ID2 = @"DemoPublisherMedia2";
     viewController.maioInstance2 = [Maio startWithNonDefaultMediaId:MAIO_MEDIA_ID2 delegate:viewController];
 
 }
+
+@end
 ```
 
 再生ボタンの実装と、動画再生後のリワードを付与する処理を実装します。
@@ -314,7 +322,7 @@ NSString * const MAIO_MEDIA_ID2 = @"DemoPublisherMedia2";
 ```objc
 // ViewController.m
 
-@implementation viewController
+@implementation ViewController
 
 // ... 略 ...
 
