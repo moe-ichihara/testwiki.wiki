@@ -89,10 +89,14 @@ NSString * const MAIO_ZONE_ID = @"DemoPublisherZone";
 // AdMob から発行される広告ユニットID に差し替えてください
 NSString * const ADMOB_AD_UNIT_ID = @"ca-app-pub-3940256099942544/1712485313";
 
-// AdMob のイベント通知の設定
-[GADRewardBasedVideoAd sharedInstance].delegate = self;
-// 動画リワード広告をリクエストする
-[[GADRewardBasedVideoAd sharedInstance] loadRequest:[GADRequest request] withAdUnitID:ADMOB_AD_UNIT_ID];
+- (void)viewDidLoad {
+    [super viewDidLoad];
+
+    // AdMob のイベント通知の設定
+    [GADRewardBasedVideoAd sharedInstance].delegate = self;
+    // 動画リワード広告をリクエストする
+    [[GADRewardBasedVideoAd sharedInstance] loadRequest:[GADRequest request] withAdUnitID:ADMOB_AD_UNIT_ID];
+}
 
 // AdMob を表示する
 - (IBAction) startAdMobButton : (id) sender {
@@ -207,8 +211,11 @@ NSString * const MAIO_MEDIA_ID = @"DemoPublisherMedia";
 // maio から発行されるゾーンID に差し替えてください
 NSString * const MAIO_ZONE_ID = @"DemoPublisherZone";
 
-// SSP のロード
-[SSP load];
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    // SSP のロード
+    [SSP load];
+}
 
 // SSP を表示する
 - (IBAction) startAdMobButton : (id) sender {
