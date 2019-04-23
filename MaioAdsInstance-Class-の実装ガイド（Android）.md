@@ -42,8 +42,8 @@ import com.google.android.gms.ads.reward.RewardedVideoAd;
 private final String MEDIA_ID = "DemoPublisherMediaForAndroid";
 private final String ZONE_ID = "DemoPublisherZoneForAndroid";
 // AdMob から発行される App ID、広告ユニットID に差し替えてください
-private final String ADMOB_APP_ID = "ca-app-pub-3940256099942544~1458002511";
-private final String ADMOB_AD_UNIT_ID = "ca-app-pub-3940256099942544/1712485313";
+private final String ADMOB_APP_ID = "ca-app-pub-3940256099942544~3347511713";
+private final String ADMOB_AD_UNIT_ID = "ca-app-pub-3940256099942544/5224354917";
 
 private MaioAdsInstance maio;
 
