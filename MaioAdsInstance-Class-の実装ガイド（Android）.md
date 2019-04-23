@@ -98,10 +98,10 @@ if(Maio.canShow(ZONE_ID)){
 
 ## 2. SSP で maio を連携 × maio を直接利用
 
-#### 2-1. maioSDK の設定
+### 2-1. maioSDK の設定
 maioSDK は SSP で導入されたものを使います。新しく maioSDK を追加する必要はありません。
 
-#### 2-2. 広告の表示方法
+### 2-2. 広告の表示方法
 SSP の実装方法につきましては、各アドプラットフォームのドキュメントをご確認ください。
 
 ```java
@@ -163,10 +163,10 @@ AdMob メディエーションの maio 連携アダプターは複数のメデ�
 
 ## 5. maio の直接利用でメディアIDを2つ以上使用する
 
-#### 5-1. maioSDK の設定
+### 5-1. maioSDK の設定
 maioSDK を 1つ導入してください。maioSDK の導入方法は[こちら](https://github.com/imobile-maio/maio-Android-SDK/wiki/Project-Setup---Android-Studio)
 
-#### 5-2. 広告の表示方法
+### 5-2. 広告の表示方法
 2つ以上のメディアIDを使用する場合は、`initWithNonDefaultMediaId()` で初期化します。  
 既に`init()`で実装されている場合、既存のソースコードを変更する必要はありません。  
 2つめ以降のメディアIDで `initWithNonDefaultMediaId()` をお使いください。
