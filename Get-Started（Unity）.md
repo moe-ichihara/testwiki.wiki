@@ -138,15 +138,24 @@ public class Sample01 : MonoBehaviour
 
 ## 補足
 
-### Other Linker Flagsの設定（iOS SDK 1.3.0 以降)
+### Other Linker Flagsの設定
+
+Other Linker Flagsに`-ObjC`を追加します。
+1. UnityからXcodeプロジェクトをBuildします。
+2. 生成したXcodeプロジェクトを開き、[ProjectSettings] >　[TARGETS:Unity-iPhone] > [Build Settings] > [Other Linker Flags]の項目に`-ObjC`を追加します。
+
+![](https://github.com/imobile-maio/maio-Unity-Plugin/blob/wiki/005.png)
+
+### Linked Framewoks and Librariesの設定（iOS SDK 1.3.0 以降)
 
 iOS SDK 1.3.0以降、`zlib`が必要となります。
 
-Other Linker Flagsに`-lz`を追加します。
+Linked Framewoks and Librariesに`libz.tbd`を追加します。
 1. UnityからXcodeプロジェクトをBuildします。
-2. 生成したXcodeプロジェクトを開き、[ProjectSettings] >　[TARGETS:Unity-iPhone] > [Build Settings] > [Other Linker Flags]の項目に`-lz`を追加します。
+2. 生成したXcodeプロジェクトを開き、[ProjectSettings] >　[TARGETS:Unity-iPhone] > [General] > [Linked Framewoks and Libraries]の項目で「＋」をクリックし、libzで検索します。
+3. libz.tdb を選択し、Addします。
 
-![](https://github.com/imobile-maio/maio-Unity-Plugin/blob/wiki/004.png)
+![](https://github.com/imobile-maio/maio-Unity-Plugin/blob/wiki/006.png)
 
 ### イベントハンドラからUnity APIを利用する際の注意点
 
