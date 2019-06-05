@@ -19,17 +19,40 @@ AdMob メディエーションで maio を配信する方法は、AdMob のド�
 
 ### 1-1. maio SDK の導入
 
-#### AdMob メディエーション導入済み 且つ maio が配信できているプロジェクトに maio を追加する
-[maio と AdMobメディエーションの統合](https://developers.google.com/admob/android/mediation/maio?hl=ja) の"Step 3: Import the maio SDK and adapter" にて maio SDK とアダプターを導入済みの場合、追加で maio SDK の導入は不要です。
+#### AdMob メディエーション導入済みプロジェクトに maio を追加する
+[maio と AdMobメディエーションの統合 の "Step 3: Import the maio SDK and adapter"](https://developers.google.com/admob/android/mediation/maio?hl=ja#step_3_import_the_maio_sdk_and_adapter) にて maio SDK とアダプターを導入済みの場合、追加で maio SDK の導入は不要です。
 
-maio SDK は AdMob メディエーションで導入されたものを使います。新しく maio SDK を追加する必要はありません。  
-なるべく maio SDK と AdMob メディエーションアダプターは最新版をお使いください。  
+```
+dependencies {
 
-#### maio 導入済みのプロジェクトにAdMob メディエーションを追加する
-[maio と AdMobメディエーションの統合](https://developers.google.com/admob/android/mediation/maio?hl=ja) の"Step 3: Import the maio SDK and adapter" にて アダプターのみ導入してください。
+   implementation 'com.maio:android-sdk:1.1.7'
+   implementation 'com.google.ads.mediation:maio:1.1.7.0'
+}
+```
 
-maio SDK と AdMob メディエーションアダプターのバージョンが同じでないと正しく動作しない場合がございます。  
-なるべく maio SDK と AdMob メディエーションアダプターは最新版をお使いください。
+※maio SDK と AdMob メディエーションアダプターは最新版をお使いください。  
+※AdMob メディエーションアダプターのバージョン管理方式は`<maio SDK のバージョン>.<adapter patch version>`です。
+maio SDK が新しいSDKバージョンをリリースした場合、その新しいSDKに対してテストされた後、新しいアダプタバージョンが[Bintray](https://bintray.com/google/mobile-ads-adapters-android/com.google.ads.mediation.maio/#files)にリリースされます。
+AdMob メディエーションアダプターのバージョンとmaio SDKのバージョンが異なる場合、正しく動作しない可能性がございます。
+
+#### maio 導入済みプロジェクトにAdMob メディエーションを追加する
+[maio と AdMobメディエーションの統合 の "Step 3: Import the maio SDK and adapter"](https://developers.google.com/admob/android/mediation/maio?hl=ja#step_3_import_the_maio_sdk_and_adapter) にてアダプターのみ導入してください。
+
+```
+dependencies {
+
+   implementation 'com.google.ads.mediation:maio:1.1.7.0'
+}
+```
+
+※maio SDK と AdMob メディエーションアダプターは最新版をお使いください。  
+※AdMob メディエーションアダプターのバージョン管理方式は`<maio SDK のバージョン>.<adapter patch version>`です。
+maio SDK が新しいSDKバージョンをリリースした場合、その新しいSDKに対してテストされた後、新しいアダプタバージョンが[Bintray](https://bintray.com/google/mobile-ads-adapters-android/com.google.ads.mediation.maio/#files)にリリースされます。
+AdMob メディエーションアダプターのバージョンとmaio SDKのバージョンが異なる場合、正しく動作しない可能性がございます。
+
+#### AdMob メディエーションも maio もこれから導入する
+AdMob メディエーションにて maio が正しく配信できるかご確認ください。  
+その後、[1-2. 広告の表示方法](https://github.com/moe-ichihara/testwiki/wiki/MaioAdsInstance-Class-%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88Android%EF%BC%89/_edit#1-2-%E5%BA%83%E5%91%8A%E3%81%AE%E8%A1%A8%E7%A4%BA%E6%96%B9%E6%B3%95) にて実装を行ってください。追加で maio SDK の導入は不要です。
 
 ### 1-2. 広告の表示方法
 
