@@ -7,56 +7,57 @@
 5. [maio の直接利用でメディアIDを2つ以上使用する](https://github.com/moe-ichihara/testwiki/wiki/MaioAdsInstance-Class-%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88Android%EF%BC%89#5-maio-%E3%81%AE%E7%9B%B4%E6%8E%A5%E5%88%A9%E7%94%A8%E3%81%A7%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2id%E3%82%922%E3%81%A4%E4%BB%A5%E4%B8%8A%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B)
 
 ## 1. AdMob メディエーションで maio を連携 × maio を直接利用
-AdMob メディエーションで maio を配信する方法は、AdMob のドキュメントをご確認ください。
-
-#### AdMob の実装方法
-- [スタートガイド](https://developers.google.com/admob/android/quick-start?hl=ja)  
-- [動画リワード広告](https://developers.google.com/admob/android/rewarded-video?hl=ja)  
-- [インタースティシャル広告](https://developers.google.com/admob/android/interstitial?hl=ja)  
-
-#### AdMob メディエーションと maio の連携方法
-- [maio と AdMobメディエーションの統合](https://developers.google.com/admob/android/mediation/maio?hl=ja)  
 
 ### 1-1. maio SDK の導入
 
-#### AdMob メディエーション導入済みプロジェクトに maio を追加する
-[maio と AdMobメディエーションの統合 の "Step 3: Import the maio SDK and adapter"](https://developers.google.com/admob/android/mediation/maio?hl=ja#step_3_import_the_maio_sdk_and_adapter) にて maio SDK とアダプターを導入済みの場合、追加で maio SDK の導入は不要です。
+#### AdMob メディエーションにて maio 連携済みプロジェクトで maio を直接利用する場合
+maio SDK は既に導入済みですので、追加の手順はございません。  
+必要に応じて maio SDK とアダプターを最新バージョンに更新してください。  
 
-```
+#### maio 導入済みプロジェクトにAdMob メディエーションを追加する場合
+
+maio は AdMobメディエーション と正式に連携しております。  
+AdMob メディエーションで maio を配信するには以下のガイドをご利用ください。
+
+- AdMob の実装
+    - [スタートガイド（Android）](https://developers.google.com/admob/android/quick-start?hl=ja)  
+    - [動画リワード広告（Android）](https://developers.google.com/admob/android/rewarded-video?hl=ja)  
+    - [インタースティシャル広告（Android）](https://developers.google.com/admob/android/interstitial?hl=ja)  
+
+- AdMob メディエーションと maio の連携 
+    - [maio と AdMobメディエーションの統合（Android）](https://developers.google.com/admob/android/mediation/maio?hl=ja) 
+        - ["Step 3: Import the maio SDK and adapter"](https://developers.google.com/admob/android/mediation/maio?hl=ja#step_3_import_the_maio_sdk_and_adapter)  ではアダプターのみ導入してください。  
+        - AdMob メディエーションアダプターのバージョン管理方式は`<maio SDK のバージョン>.<adapter patch version>`です。
+新しい maio SDK バージョンをリリースした場合、その新しい SDK に対してテストされた後、新しいアダプタバージョンがリリースされます。
+AdMob メディエーションアダプターのバージョンと maio SDK のバージョンは合わせてお使い頂く事を推奨いたします。
+
+##### アダプターをGradleで導入する場合
+
+```gradle
 dependencies {
-
+   ...
+   // maio SDK は必要に応じて最新バージョンに更新してください
    implementation 'com.maio:android-sdk:1.1.7'
+   // 以下の maio AdMob Mediation Adapter が必要になります。maio SDK とバージョンを合わせてお使いください
    implementation 'com.google.ads.mediation:maio:1.1.7.0'
 }
 ```
 
-※maio SDK と AdMob メディエーションアダプターは最新版をお使いください。  
-※AdMob メディエーションアダプターのバージョン管理方式は`<maio SDK のバージョン>.<adapter patch version>`です。
-maio SDK が新しいSDKバージョンをリリースした場合、その新しいSDKに対してテストされた後、新しいアダプタバージョンが[Bintray](https://bintray.com/google/mobile-ads-adapters-android/com.google.ads.mediation.maio/#files)にリリースされます。
-AdMob メディエーションアダプターのバージョンとmaio SDKのバージョンが異なる場合、正しく動作しない可能性がございます。
+##### アダプターを手動で導入する場合
+[GoogleのGitHubリポジトリ](https://bintray.com/google/mobile-ads-adapters-android/com.google.ads.mediation.maio/#files)より最新の`aar`ファイルを ダウンロードして、プロジェクトに追加してください。
 
-#### maio 導入済みプロジェクトにAdMob メディエーションを追加する
-[maio と AdMobメディエーションの統合 の "Step 3: Import the maio SDK and adapter"](https://developers.google.com/admob/android/mediation/maio?hl=ja#step_3_import_the_maio_sdk_and_adapter) にてアダプターのみ導入してください。
+##### AdMob メディエーションを追加する際のその他の注意点
 
-```
-dependencies {
+※ `play-services-ads-identifier` をお使いの場合  
+AdMob メディエーションでは`play-services-ads`をお使いください。
+合わせて[AndroidManifest.xmlの更新](https://developers.google.com/admob/android/quick-start?hl=ja#update_your_androidmanifestxml)が必要です。
 
-   implementation 'com.google.ads.mediation:maio:1.1.7.0'
-}
-```
-
-※maio SDK と AdMob メディエーションアダプターは最新版をお使いください。  
-※AdMob メディエーションアダプターのバージョン管理方式は`<maio SDK のバージョン>.<adapter patch version>`です。
-maio SDK が新しいSDKバージョンをリリースした場合、その新しいSDKに対してテストされた後、新しいアダプタバージョンが[Bintray](https://bintray.com/google/mobile-ads-adapters-android/com.google.ads.mediation.maio/#files)にリリースされます。
-AdMob メディエーションアダプターのバージョンとmaio SDKのバージョンが異なる場合、正しく動作しない可能性がございます。
-
-#### AdMob メディエーションも maio もこれから導入する
-AdMob メディエーションにて maio が正しく配信できるかご確認ください。  
-その後、[1-2. 広告の表示方法](https://github.com/moe-ichihara/testwiki/wiki/MaioAdsInstance-Class-%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88Android%EF%BC%89/_edit#1-2-%E5%BA%83%E5%91%8A%E3%81%AE%E8%A1%A8%E7%A4%BA%E6%96%B9%E6%B3%95) にて実装を行ってください。追加で maio SDK の導入は不要です。
+※ maio SDK 導入時に`maio.aar` を導入済みの方  
+[AndroidManifest.xml のActivityの追加](https://developers.google.com/admob/android/mediation/maio?hl=ja#modify_android_manifest)は不要です。
 
 ### 1-2. 広告の表示方法
 
-例として、動画インタースティシャルに AdMob メディエーションを使用し、動画リワードでは AdMob メディエーションを介さず、maio を直接呼び出して使用したい場合などに参考にして頂く事を目的としています。
+動画インタースティシャルに AdMob メディエーションを使用し、動画リワードでは maio を直接呼び出して使用する例です
 
 ```java
 // Maio のインポート
