@@ -10,13 +10,14 @@
 
 ### 1-1. maio SDK の導入
 
-#### AdMob メディエーションにて maio 連携済みプロジェクトで maio を直接利用する場合
-maio SDK は既に導入済みですので、追加の手順はございません。  
+#### AdMob メディエーション導入済みプロジェクトで maio を直接利用する場合
+
+[maio と AdMobメディエーションの統合](https://developers.google.com/admob/android/mediation/maio?hl=ja) の"Step 3: Import the maio SDK and adapter" にて maio SDK とアダプターを導入済みの場合、追加で maio SDK の導入は不要です。
+
 必要に応じて maio SDK とアダプターを最新バージョンに更新してください。  
 
 #### maio 導入済みプロジェクトにAdMob メディエーションを追加する場合
 
-maio は AdMobメディエーション と正式に連携しております。  
 AdMob メディエーションで maio を配信するには以下のガイドをご利用ください。
 
 - AdMob の実装
@@ -25,39 +26,21 @@ AdMob メディエーションで maio を配信するには以下のガイド�
     - [インタースティシャル広告（Android）](https://developers.google.com/admob/android/interstitial?hl=ja)  
 
 - AdMob メディエーションと maio の連携 
-    - [maio と AdMobメディエーションの統合（Android）](https://developers.google.com/admob/android/mediation/maio?hl=ja) 
-        - ["Step 3: Import the maio SDK and adapter"](https://developers.google.com/admob/android/mediation/maio?hl=ja#step_3_import_the_maio_sdk_and_adapter)  ではアダプターのみ導入してください。  
-        - AdMob メディエーションアダプターのバージョン管理方式は`<maio SDK のバージョン>.<adapter patch version>`です。
-新しい maio SDK バージョンをリリースした場合、その新しい SDK に対してテストされた後、新しいアダプタバージョンがリリースされます。
-AdMob メディエーションアダプターのバージョンと maio SDK のバージョンは合わせてお使い頂く事を推奨いたします。
+    - [maio と AdMobメディエーションの統合（Android）](https://developers.google.com/admob/android/mediation/maio?hl=ja)  
+※ "Step 3: Import the maio SDK and adapter" はアダプターのみ導入してください。  
+※ アダプターは新しい maio SDK がリリースされた後、対応したアダプターが maio SDK のバージョンと合わせてリリースされます。  
 
-##### アダプターをGradleで導入する場合
-
+**maio SDK と maio AdMob Mediation Adapter のバージョン（maio SDK v1.1.8の場合）**
 ```gradle
 dependencies {
-   ...
-   // maio SDK は必要に応じて最新バージョンに更新してください
-   implementation 'com.maio:android-sdk:1.1.7'
-   // 以下の maio AdMob Mediation Adapter が必要になります。maio SDK とバージョンを合わせてお使いください
-   implementation 'com.google.ads.mediation:maio:1.1.7.0'
+   implementation 'com.maio:android-sdk:1.1.8'
+   implementation 'com.google.ads.mediation:maio:1.1.8.0'
 }
 ```
 
-##### アダプターを手動で導入する場合
-[GoogleのGitHubリポジトリ](https://bintray.com/google/mobile-ads-adapters-android/com.google.ads.mediation.maio/#files)より最新の`aar`ファイルを ダウンロードして、プロジェクトに追加してください。
-
-##### AdMob メディエーションを追加する際のその他の注意点
-
-※ `play-services-ads-identifier` をお使いの場合  
-AdMob メディエーションでは`play-services-ads`をお使いください。
-合わせて[AndroidManifest.xmlの更新](https://developers.google.com/admob/android/quick-start?hl=ja#update_your_androidmanifestxml)が必要です。
-
-※ maio SDK 導入時に`maio.aar` を導入済みの方  
-[AndroidManifest.xml のActivityの追加](https://developers.google.com/admob/android/mediation/maio?hl=ja#modify_android_manifest)は不要です。
-
 ### 1-2. 広告の表示方法
 
-動画インタースティシャルに AdMob メディエーションを使用し、動画リワードでは maio を直接呼び出して使用する例です
+動画リワードは AdMob メディエーション、動画インタースティシャルは maio を表示するサンプルです
 
 ```java
 // Maio のインポート
@@ -65,65 +48,131 @@ import jp.maio.sdk.android.FailNotificationReason;
 import jp.maio.sdk.android.MaioAds;
 import jp.maio.sdk.android.MaioAdsInstance;
 import jp.maio.sdk.android.MaioAdsListener;
+
 // GoogleMobileAds のインポート
-import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.MobileAds;
+import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.reward.RewardItem;
 import com.google.android.gms.ads.reward.RewardedVideoAd;
+import com.google.android.gms.ads.reward.RewardedVideoAdListener;
 
-// maio から発行されるメディアID、ゾーンID に差し替えてください
-// メディアID、ゾーンID は AdMob メディエーションで使用しているID とは別のID を使用してください
-private final String MEDIA_ID = "DemoPublisherMediaForAndroid";
-private final String ZONE_ID = "DemoPublisherZoneForAndroid";
-// AdMob から発行される App ID、広告ユニットID に差し替えてください
-private final String ADMOB_APP_ID = "ca-app-pub-3940256099942544~3347511713";
-private final String ADMOB_AD_UNIT_ID = "ca-app-pub-3940256099942544/5224354917";
+public class MainActivity extends AppCompatActivity {
 
-private MaioAdsInstance maio;
+    // maio から発行されるメディアID、ゾーンID に差し替えてください
+    // メディアID、ゾーンID は AdMob メディエーションで使用しているID とは別のID を使用してください
+    private final String MEDIA_ID = "DemoPublisherMediaForAndroid";
+    private final String ZONE_ID = "DemoPublisherZoneSkippableForAndroid";
 
-// AdMob を初期化します
-MobileAds.initialize(this, ADMOB_APP_ID);
+    // AdMob から発行される App ID、広告ユニットID に差し替えてください
+    private final String ADMOB_APP_ID = "ca-app-pub-3940256099942544~3347511713";
+    private final String ADMOB_AD_UNIT_ID = "ca-app-pub-3940256099942544/5224354917";
 
-// 例として動画リワード広告を初期化します
-mRewardedVideoAd = MobileAds.getRewardedVideoAdInstance(this);
-mRewardedVideoAd.setRewardedVideoAdListener(this);
+    private RewardedVideoAd mRewardedVideoAd;
+    private MaioAdsInstance maio;
 
-// AdMob の動画をロードします
-loadRewardedVideoAd();
+    Button maioShow;
+    Button AdMobShow;
 
-private void loadRewardedVideoAd() {
-    mRewardedVideoAd.loadAd(ADMOB_AD_UNIT_ID,
-            new AdRequest.Builder().build());
-}
-
-// AdMob のリスナー定義
-@Override
-public void onRewardedVideoAdLoaded() {
-    Toast.makeText(this, "onRewardedVideoAdLoaded", Toast.LENGTH_SHORT).show();
-    // 広告が表示可能ならトリガーを有効化
-}
-
-// maio を初期化します
-maio = MaioAds.initWithNonDefaultMediaId(this, MEDIA_ID, new MaioAdsListener() {
     @Override
-    //変更時の処理
-    public void onChangedCanShow(String zoneId, boolean newValue) {
-        // 広告が表示可能ならトリガーを有効化
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        AdMobInit();
+        maioInit();
+
+        // AdMob を表示します
+        AdMobShow = findViewById(R.id.button1);
+        AdMobShow.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (mRewardedVideoAd.isLoaded()) {
+                    mRewardedVideoAd.show();
+                }
+            }
+        });
+
+        // AdMob の動画をロードします
+        loadRewardedVideoAd();
+
+        // maio を表示します
+        maioShow = findViewById(R.id.button2);
+        maioShow.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (maio.canShow(ZONE_ID)) {
+                    maio.show(ZONE_ID);
+                }
+            }
+        });
     }
+
+    private void AdMobInit() {
+
+        // AdMob を初期化します
+        MobileAds.initialize(this, ADMOB_APP_ID);
+
+        // 動画リワード広告を初期化します
+        mRewardedVideoAd = MobileAds.getRewardedVideoAdInstance(this);
+        mRewardedVideoAd.setRewardedVideoAdListener(new RewardedVideoAdListener() {
+
+            @Override
+            public void onRewardedVideoAdLoaded() {
+                // 広告が表示可能ならトリガーを有効化
+                AdMobShow.setEnabled(true);
+            }
+
+            @Override
+            public void onRewardedVideoAdClosed() {
+                // 動画リワード広告を表示した後に新しい動画リワード広告を読み込む
+                loadRewardedVideoAd();
+            }
+        });
+    }
+
+    private void loadRewardedVideoAd() {
+        mRewardedVideoAd.loadAd(ADMOB_AD_UNIT_ID,
+                new AdRequest.Builder().build());
+    }
+
+    private void maioInit() {
+
+        // maio を初期化します
+        maio = MaioAds.initWithNonDefaultMediaId(MainActivity.this,MEDIA_ID, new MaioAdsListener() {
+
+            @Override
+            //広告の配信可能状態が変更されたら呼ばれます
+            public void onChangedCanShow(String zoneEid, boolean newValue) {
+                // 広告の配信可能状態が変更されたらトリガーの使用可否を切り替えます
+                if(zoneEid.equals(ZONE_ID)) {
+                    maioShow.setEnabled(newValue);
+                }
+            }
+
+            @Override
+            //広告の再生が終了したら呼ばれます
+            public void onFinishedAd(int playtime, boolean skipped, int duration, String zoneEid) {
+                // ユーザへのリワード付与処理
+            }
+        });
+
     @Override
-    //再生終了時に呼ばれる処理
-    public void onFinishedAd(int playtime, boolean skipped, int duration, String zoneId) {
-        // ユーザへのリワード付与処理
+    public void onResume() {
+        mRewardedVideoAd.resume(this);
+        super.onResume();
     }
-});
 
-// AdMobを表示する
-if (mRewardedVideoAd.isLoaded()) {
-    mRewardedVideoAd.show();
-}
+    @Override
+    public void onPause() {
+        mRewardedVideoAd.pause(this);
+        super.onPause();
+    }
 
-// maioを表示する
-if(Maio.canShow(ZONE_ID)){
-    Maio.show(ZONE_ID);
+    @Override
+    public void onDestroy() {
+        mRewardedVideoAd.destroy(this);
+        super.onDestroy();
+    }
 }
 
 ```
@@ -202,7 +251,7 @@ maio SDK を 1つ導入してください。maio SDK の導入方法は[こち�
 ### 5-2. 広告の表示方法
 2つ以上のメディアIDを使用する場合は、`initWithNonDefaultMediaId()` で初期化します。  
 既に`init()`で実装されている場合、既存のソースコードを変更する必要はありません。  
-2つめ以降のメディアIDで `initWithNonDefaultMediaId()` をお使いください。
+2つめ以降のメディアIDでは `initWithNonDefaultMediaId()` をお使いください。
 
 ```java
 // Maio のインポート
