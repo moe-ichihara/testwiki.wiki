@@ -29,6 +29,7 @@ AdMob メディエーションで maio を配信するには以下のガイド�
     - [maio と AdMobメディエーションの統合（Android）](https://developers.google.com/admob/android/mediation/maio?hl=ja)  
 ※ "Step 3: Import the maio SDK and adapter" はアダプターのみ導入してください。  
 ※ アダプターは新しい maio SDK がリリースされた後、対応したアダプターが maio SDK のバージョンと合わせてリリースされます。  
+maio SDK とアダプターはバージョンを合わせてお使いください。
 
 **maio SDK と maio AdMob Mediation Adapter のバージョン（maio SDK v1.1.8の場合）**
 ```gradle
@@ -40,7 +41,7 @@ dependencies {
 
 ### 1-2. 広告の表示方法
 
-動画リワードは AdMob メディエーション、動画インタースティシャルは maio を表示するサンプルです
+この例では動画リワードで AdMob メディエーション、動画インタースティシャルで maio を表示しています。
 
 ```java
 // Maio のインポート
@@ -184,7 +185,7 @@ public class MainActivity extends AppCompatActivity {
 maio SDK は SSP で導入されたものを使います。新しく maio SDK を追加する必要はありません。
 
 ### 2-2. 広告の表示方法
-SSP の実装方法につきましては、各アドプラットフォームのドキュメントをご確認ください。
+SSP の実装方法につきましては、各 SSP のドキュメントをご確認ください。
 
 ```java
 // Maio のインポート
