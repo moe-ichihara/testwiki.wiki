@@ -182,7 +182,7 @@ public class MainActivity extends AppCompatActivity {
 
 ## 2. SSP で maio を連携 × maio を直接利用
 
-### 2-1. maio SDK の設定
+### 2-1. maio SDK の導入
 maio SDK は SSP で導入されたものを使います。新しく追加する必要はありません。
 
 ### 2-2. 広告の表示方法
@@ -207,7 +207,7 @@ AdMob メディエーションの maio 連携アダプターは複数のメデ�
 
 ## 5. maio の直接利用でメディアIDを2つ以上使用する
 
-### 5-1. maio SDK の設定
+### 5-1. maio SDK の導入
 maio SDK は 1つ導入してください。maio SDK の導入方法は[こちら](https://github.com/imobile-maio/maio-Android-SDK#maio-sdk%E3%81%AE%E5%8F%96%E5%BE%97getting-maio-sdk)  
 ※手動の場合は[こちら](https://github.com/imobile-maio/maio-Android-SDK/wiki/Project-Setup---Android-Studio)
 
