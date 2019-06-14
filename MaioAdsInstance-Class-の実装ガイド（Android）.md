@@ -180,6 +180,7 @@ public class MainActivity extends AppCompatActivity {
 
 ```
 
+
 ## 2. SSP で maio を連携 × maio を直接利用
 
 ### 2-1. maio SDK の導入
