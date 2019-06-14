@@ -14,7 +14,7 @@
 
 [maio と AdMobメディエーションの統合](https://developers.google.com/admob/android/mediation/maio?hl=ja) の"Step 3: Import the maio SDK and adapter" にて maio SDK とアダプターを導入済みの場合、追加で maio SDK の導入は不要です。
 
-必要に応じて maio SDK とアダプターを最新バージョンに更新してください。  
+maio SDK とアダプターは最新版をお使いください。  
 
 #### maio 導入済みプロジェクトにAdMob メディエーションを追加する場合
 
@@ -29,7 +29,7 @@ AdMob メディエーションで maio を配信するには以下のガイド�
     - [maio と AdMobメディエーションの統合（Android）](https://developers.google.com/admob/android/mediation/maio?hl=ja)  
 ※ "Step 3: Import the maio SDK and adapter" はアダプターのみ導入してください。  
 ※ 新しい maio SDK がリリースされた後、対応したアダプターが maio SDK のバージョンと合わせてリリースされます。  
-maio SDK とアダプターはバージョンを合わせてお使いください。
+　 maio SDK とアダプターはバージョンを合わせてお使いください。
 
 **maio SDK と maio AdMob Mediation Adapter のバージョン（maio SDK v1.1.8の場合）**
 ```gradle
@@ -143,6 +143,8 @@ public class MainActivity extends AppCompatActivity {
 
             @Override
             //広告の配信可能状態が変更されたら呼ばれます
+
+            /// <summary></summary>
             public void onChangedCanShow(String zoneEid, boolean newValue) {
                 // 広告の配信可能状態が変更されたらトリガーの使用可否を切り替えます
                 if(zoneEid.equals(ZONE_ID)) {
@@ -193,20 +195,20 @@ maio を実装する際は`initWithNonDefaultMediaId()`を使用してSDK を初
 - [initWithNonDefaultMediaId()（API Reference）](https://github.com/imobile-maio/maio-Android-SDK/wiki/API-Reference#initwithnondefaultmediaidactivity-activity-string-mediaid-maioadslistener-listener)
 - [5.maio の直接利用でメディアIDを2つ以上使用する](https://github.com/moe-ichihara/testwiki/wiki/MaioAdsInstance-Class-%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88Android%EF%BC%89#5-maio-%E3%81%AE%E7%9B%B4%E6%8E%A5%E5%88%A9%E7%94%A8%E3%81%A7%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2id%E3%82%922%E3%81%A4%E4%BB%A5%E4%B8%8A%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B)
 
+
 ## 3. SSP で maio を連携 × AdMob メディエーションで maio を連携
-AdMob メディエーションの maio 連携アダプターは複数のメディアIDにて maio が配信できるよう対応しておりますので、理論上は両方で maio 
-が使用可能です。
-実装方法はSSP の AdMob メディエーションとの連携方法を参照ください。
+AdMob メディエーションの maio 連携アダプターは複数のメディアIDにて maio が配信できるよう対応しております。  
+実装方法は SSP の AdMob メディエーションとの連携方法をご確認ください。
 
 
 ## 4. SSP1 で maioを連携 × SSP2 で maioを連携
-複数のメディアIDにて maio が使用可能かどうか、SSP へお問い合わせください。
+複数のメディアIDにて maio が使用可能かどうか、各 SSP へお問い合わせください。
 
 
 ## 5. maio の直接利用でメディアIDを2つ以上使用する
 
 ### 5-1. maio SDK の設定
-maio SDK を 1つ導入してください。maio SDK の導入方法は[こちら](https://github.com/imobile-maio/maio-Android-SDK#maio-sdk%E3%81%AE%E5%8F%96%E5%BE%97getting-maio-sdk)  
+maio SDK は 1つ導入してください。maio SDK の導入方法は[こちら](https://github.com/imobile-maio/maio-Android-SDK#maio-sdk%E3%81%AE%E5%8F%96%E5%BE%97getting-maio-sdk)  
 ※手動の場合は[こちら](https://github.com/imobile-maio/maio-Android-SDK/wiki/Project-Setup---Android-Studio)
 
 ### 5-2. 広告の表示方法
@@ -221,53 +223,96 @@ import jp.maio.sdk.android.MaioAds;
 import jp.maio.sdk.android.MaioAdsInstance;
 import jp.maio.sdk.android.MaioAdsListener;
 
-// maio から発行されるメディアID、ゾーンIDに差し替えてください
-private final String MEDIA_ID = "DemoPublisherMediaForAndroid";
-private final String MEDIA_ID2 = "DemoPublisherMediaForAndroid2";
-private final String ZONE_ID = "DemoPublisherZoneForAndroid";
-private final String ZONE_ID2 = "DemoPublisherZoneForAndroid2";
+public class MainActivity extends AppCompatActivity {
 
-private MaioAdsInstance maio;
-private MaioAdsInstance maio2;
+    // maio から発行されるメディアID、ゾーンIDに差し替えてください
+    private final String MEDIA_ID = "DemoPublisherMediaForAndroid";
+    private final String ZONE_ID = "DemoPublisherZoneForAndroid";
 
-// 1つめのメディアIDで初期化を開始します
-maio = MaioAds.initWithNonDefaultMediaId(this, MEDIA_ID, new MaioAdsListener() {
-    @Override
-    //変更時の処理
-    public void onChangedCanShow(String zoneId, boolean newValue) {
-         // 広告が表示可能ならトリガーを有効化
-    }
-    @Override
-    //再生終了時に呼ばれる処理
-    public void onFinishedAd(int playtime, boolean skipped, int duration, String zoneId) {
-        // ユーザへのリワード付与処理
-    }
-});
+    private final String MEDIA_ID2 = "DemoPublisherMediaForAndroid2";
+    private final String ZONE_ID2 = "DemoPublisherZoneForAndroid2";
 
-// 2つめのメディアIDで初期化を開始します
-maio2 = MaioAds.initWithNonDefaultMediaId(this, MEDIA_ID2, new MaioAdsListener() {
-    @Override
-    //変更時の処理
-    public void onChangedCanShow(String zoneId, boolean newValue) {
-         // 広告が表示可能ならトリガーを有効化
-    }
-    @Override
-    //再生終了時に呼ばれる処理
-    public void onFinishedAd(int playtime, boolean skipped, int duration, String zoneId) {
-        // ユーザへのリワード付与処理
-    }
-});
+    private MaioAdsInstance maio;
+    private MaioAdsInstance maio2;
 
-// 1つめのメディアIDに紐づくゾーンIDで表示する
-if(Maio.canShow(ZONE_ID)){
-    Maio.show(ZONE_ID);
+    Button maioShow;
+    Button maioShow2;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        maioInit();
+        maioInit2();
+
+        // 1つめのメディアIDに紐づくゾーンIDで表示する
+        maioShow = findViewById(R.id.button1);
+        maioShow.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (maio.canShow(ZONE_ID)) {
+                    maio.show(ZONE_ID);
+                }
+            }
+        });
+
+        // 2つめのメディアIDに紐づくゾーンIDで表示する
+        maioShow2 = findViewById(R.id.button2);
+        maioShow2.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (maio2.canShow(ZONE_ID2)) {
+                    maio2.show(ZONE_ID2);
+                }
+            }
+        });
+    }
+
+    private void maioInit() {
+
+        // 1つめのメディアIDで初期化を開始します
+        maio = MaioAds.initWithNonDefaultMediaId(MainActivity.this,MEDIA_ID, new MaioAdsListener() {
+
+            @Override
+            //変更時の処理
+            public void onChangedCanShow(String zoneEid, boolean newValue) {
+                // 広告が表示可能ならトリガーを有効化
+                if(zoneEid.equals(ZONE_ID)) {
+                    maioShow.setEnabled(newValue);
+                }
+            }
+
+            @Override
+            //再生終了時に呼ばれる処理
+            public void onFinishedAd(int playtime, boolean skipped, int duration, String zoneEid) {
+                // ユーザへのリワード付与処理
+            }
+        });
+    }
+
+    private void maioInit2() {
+
+        // 2つめのメディアIDで初期化を開始します
+        maio2 = MaioAds.initWithNonDefaultMediaId(MainActivity.this,MEDIA_ID2, new MaioAdsListener() {
+
+            @Override
+            //変更時の処理
+            public void onChangedCanShow(String zoneEid, boolean newValue) {
+                // 広告が表示可能ならトリガーを有効化
+                if(zoneEid.equals(ZONE_ID2)) {
+                    maioShow2.setEnabled(newValue);
+                }
+            }
+
+            @Override
+            //再生終了時に呼ばれる処理
+            public void onFinishedAd(int playtime, boolean skipped, int duration, String zoneEid) {
+                // ユーザへのリワード付与処理
+            }
+        });
+    }
 }
-
-// 2つめのメディアIDに紐づくゾーンIDで表示する
-if(Maio2.canShow(ZONE_ID2)){
-    Maio2.show(ZONE_ID2);
-}
-
 ```
 
 
