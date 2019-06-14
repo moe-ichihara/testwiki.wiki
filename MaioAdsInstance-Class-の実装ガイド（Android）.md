@@ -1,31 +1,31 @@
 ## もくじ
 
-1. [AdMob メディエーションで maio を連携 × maio を直接利用](https://github.com/moe-ichihara/testwiki/wiki/MaioAdsInstance-Class-%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88Android%EF%BC%89#1-admob-%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%A7-maio-%E3%82%92%E9%80%A3%E6%90%BA--maio-%E3%82%92%E7%9B%B4%E6%8E%A5%E5%88%A9%E7%94%A8)
+1. [AdMobメディエーションで maio を連携 × maio を直接利用](https://github.com/moe-ichihara/testwiki/wiki/MaioAdsInstance-Class-%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88Android%EF%BC%89#1-admob-%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%A7-maio-%E3%82%92%E9%80%A3%E6%90%BA--maio-%E3%82%92%E7%9B%B4%E6%8E%A5%E5%88%A9%E7%94%A8)
 2. [SSP で maio を連携 × maio を直接利用](https://github.com/moe-ichihara/testwiki/wiki/MaioAdsInstance-Class-%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88Android%EF%BC%89#2-ssp-%E3%81%A7-maio-%E3%82%92%E9%80%A3%E6%90%BA--maio-%E3%82%92%E7%9B%B4%E6%8E%A5%E5%88%A9%E7%94%A8)
-3. [SSP で maio を連携 × AdMob メディエーションで maio を連携](https://github.com/moe-ichihara/testwiki/wiki/MaioAdsInstance-Class-%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88Android%EF%BC%89#3-ssp-%E3%81%A7-maio-%E3%82%92%E9%80%A3%E6%90%BA--admob-%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%A7-maio-%E3%82%92%E9%80%A3%E6%90%BA)
+3. [SSP で maio を連携 × AdMobメディエーションで maio を連携](https://github.com/moe-ichihara/testwiki/wiki/MaioAdsInstance-Class-%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88Android%EF%BC%89#3-ssp-%E3%81%A7-maio-%E3%82%92%E9%80%A3%E6%90%BA--admob-%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%A7-maio-%E3%82%92%E9%80%A3%E6%90%BA)
 4. [SSP1 で maio を連携 × SSP2 で maio を連携](https://github.com/moe-ichihara/testwiki/wiki/MaioAdsInstance-Class-%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88Android%EF%BC%89#4-ssp1-%E3%81%A7-maio%E3%82%92%E9%80%A3%E6%90%BA--ssp2-%E3%81%A7-maio%E3%82%92%E9%80%A3%E6%90%BA)
 5. [maio の直接利用でメディアIDを2つ以上使用する](https://github.com/moe-ichihara/testwiki/wiki/MaioAdsInstance-Class-%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88Android%EF%BC%89#5-maio-%E3%81%AE%E7%9B%B4%E6%8E%A5%E5%88%A9%E7%94%A8%E3%81%A7%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2id%E3%82%922%E3%81%A4%E4%BB%A5%E4%B8%8A%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B)
 
-## 1. AdMob メディエーションで maio を連携 × maio を直接利用
+## 1. AdMobメディエーションで maio を連携 × maio を直接利用
 
 ### 1-1. maio SDK の導入
 
-#### AdMob メディエーション導入済みプロジェクトで maio を直接利用する場合
+#### AdMobメディエーション導入済みプロジェクトで maio を直接利用する場合
 
 [maio と AdMobメディエーションの統合](https://developers.google.com/admob/android/mediation/maio?hl=ja) の"Step 3: Import the maio SDK and adapter" にて maio SDK とアダプターを導入済みの場合、追加で maio SDK の導入は不要です。
 
 maio SDK とアダプターは最新版をお使いください。  
 
-#### maio 導入済みプロジェクトにAdMob メディエーションを追加する場合
+#### maio 導入済みプロジェクトに AdMobメディエーションを追加する場合
 
-AdMob メディエーションで maio を配信するには以下のガイドをご利用ください。
+AdMobメディエーションで maio を配信するには以下のガイドをご利用ください。
 
 - AdMob の実装
     - [スタートガイド（Android）](https://developers.google.com/admob/android/quick-start?hl=ja)  
     - [動画リワード広告（Android）](https://developers.google.com/admob/android/rewarded-video?hl=ja)  
     - [インタースティシャル広告（Android）](https://developers.google.com/admob/android/interstitial?hl=ja)  
 
-- AdMob メディエーションと maio の連携 
+- AdMobメディエーションと maio の連携 
     - [maio と AdMobメディエーションの統合（Android）](https://developers.google.com/admob/android/mediation/maio?hl=ja)  
 ※ "Step 3: Import the maio SDK and adapter" はアダプターのみ導入してください。  
 ※ 新しい maio SDK がリリースされた後、対応したアダプターが maio SDK のバージョンと合わせてリリースされます。  
@@ -41,7 +41,7 @@ dependencies {
 
 ### 1-2. 広告の表示方法
 
-この例では動画リワードで AdMob メディエーション、動画インタースティシャルで maio を表示しています。
+この例では動画リワードで AdMobメディエーション、動画インタースティシャルで maio を表示しています。
 
 ```java
 // Maio のインポート
@@ -60,7 +60,7 @@ import com.google.android.gms.ads.reward.RewardedVideoAdListener;
 public class MainActivity extends AppCompatActivity {
 
     // maio から発行されるメディアID、ゾーンID に差し替えてください
-    // メディアID、ゾーンID は AdMob メディエーションで使用しているID とは別のID を使用してください
+    // メディアID、ゾーンID は AdMobメディエーションで使用しているID とは別のID を使用してください
     private final String MEDIA_ID = "DemoPublisherMediaForAndroid";
     private final String ZONE_ID = "DemoPublisherZoneSkippableForAndroid";
 
@@ -196,9 +196,9 @@ maio を実装する際は`initWithNonDefaultMediaId()`を使用してSDK を初
 - [5.maio の直接利用でメディアIDを2つ以上使用する](https://github.com/moe-ichihara/testwiki/wiki/MaioAdsInstance-Class-%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88Android%EF%BC%89#5-maio-%E3%81%AE%E7%9B%B4%E6%8E%A5%E5%88%A9%E7%94%A8%E3%81%A7%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2id%E3%82%922%E3%81%A4%E4%BB%A5%E4%B8%8A%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B)
 
 
-## 3. SSP で maio を連携 × AdMob メディエーションで maio を連携
-AdMob メディエーションの maio 連携アダプターは複数のメディアIDにて maio が配信できるよう対応しております。  
-実装方法は SSP の AdMob メディエーションとの連携方法をご確認ください。
+## 3. SSP で maio を連携 × AdMobメディエーションで maio を連携
+AdMobメディエーションの maio 連携アダプターは複数のメディアIDにて maio が配信できるよう対応しております。  
+実装方法は SSP の AdMobメディエーションとの連携方法をご確認ください。
 
 
 ## 4. SSP1 で maioを連携 × SSP2 で maioを連携
