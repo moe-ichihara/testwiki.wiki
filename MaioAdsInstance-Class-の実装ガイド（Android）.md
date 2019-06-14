@@ -209,8 +209,10 @@ AdMobメディエーションの maio 連携アダプターは複数のメディ
 ## 5. maio の直接利用でメディアIDを2つ以上使用する
 
 ### 5-1. maio SDK の導入
-maio SDK は 1つ導入してください。maio SDK の導入方法は[こちら](https://github.com/imobile-maio/maio-Android-SDK#maio-sdk%E3%81%AE%E5%8F%96%E5%BE%97getting-maio-sdk)  
-※手動の場合は[こちら](https://github.com/imobile-maio/maio-Android-SDK/wiki/Project-Setup---Android-Studio)
+maio SDK は 1つ導入してください。
+
+- Gradleで導入する場合は[こちら](https://github.com/imobile-maio/maio-Android-SDK#maio-sdk%E3%81%AE%E5%8F%96%E5%BE%97getting-maio-sdk)  
+- 手動で導入する場合は[こちら](https://github.com/imobile-maio/maio-Android-SDK/wiki/Project-Setup---Android-Studio)
 
 ### 5-2. 広告の表示方法
 2つ以上のメディアIDを使用する場合は、`initWithNonDefaultMediaId()` で初期化します。  
