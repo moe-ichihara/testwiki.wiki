@@ -1,30 +1,30 @@
 ## もくじ
-1. [AdMob メディエーションで maio を連携 × maio を直接利用](https://github.com/moe-ichihara/testwiki/wiki/MaioInstance-Class-%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88iOS%EF%BC%89#1-admob-%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%A7-maio-%E3%82%92%E9%80%A3%E6%90%BA--maio-%E3%82%92%E7%9B%B4%E6%8E%A5%E5%88%A9%E7%94%A8)
-2. [SSP で maioを連携 × maio を直接利用](https://github.com/moe-ichihara/testwiki/wiki/MaioInstance-Class-%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88iOS%EF%BC%89#2-ssp-%E3%81%A7-maio-%E3%82%92%E9%80%A3%E6%90%BA--maio-%E3%82%92%E7%9B%B4%E6%8E%A5%E5%88%A9%E7%94%A8)
-3. [SSP で maioを連携 × AdMob メディエーションで maio を連携](https://github.com/moe-ichihara/testwiki/wiki/MaioInstance-Class-%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88iOS%EF%BC%89#3-ssp-%E3%81%A7-maio-%E3%82%92%E9%80%A3%E6%90%BA--admob-%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%A7-maio-%E3%82%92%E9%80%A3%E6%90%BA)
-4. [SSP1 で maioを連携 × SSP2 で maioを連携](https://github.com/moe-ichihara/testwiki/wiki/MaioInstance-Class-%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88iOS%EF%BC%89#4-ssp1-%E3%81%A7-maio%E3%82%92%E9%80%A3%E6%90%BA--ssp2-%E3%81%A7-maio%E3%82%92%E9%80%A3%E6%90%BA)
+1. [AdMobメディエーションで maio を連携 × maio を直接利用](https://github.com/moe-ichihara/testwiki/wiki/MaioInstance-Class-%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88iOS%EF%BC%89#1-admob-%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%A7-maio-%E3%82%92%E9%80%A3%E6%90%BA--maio-%E3%82%92%E7%9B%B4%E6%8E%A5%E5%88%A9%E7%94%A8)
+2. [SSP で maio を連携 × maio を直接利用](https://github.com/moe-ichihara/testwiki/wiki/MaioInstance-Class-%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88iOS%EF%BC%89#2-ssp-%E3%81%A7-maio-%E3%82%92%E9%80%A3%E6%90%BA--maio-%E3%82%92%E7%9B%B4%E6%8E%A5%E5%88%A9%E7%94%A8)
+3. [SSP で maio を連携 × AdMobメディエーションで maio を連携](https://github.com/moe-ichihara/testwiki/wiki/MaioInstance-Class-%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88iOS%EF%BC%89#3-ssp-%E3%81%A7-maio-%E3%82%92%E9%80%A3%E6%90%BA--admob-%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%A7-maio-%E3%82%92%E9%80%A3%E6%90%BA)
+4. [SSP1 で maio を連携 × SSP2 で maio を連携](https://github.com/moe-ichihara/testwiki/wiki/MaioInstance-Class-%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88iOS%EF%BC%89#4-ssp1-%E3%81%A7-maio%E3%82%92%E9%80%A3%E6%90%BA--ssp2-%E3%81%A7-maio%E3%82%92%E9%80%A3%E6%90%BA)
 5. [maio の直接利用でメディアIDを2つ以上使用する](https://github.com/moe-ichihara/testwiki/wiki/MaioInstance-Class-%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88iOS%EF%BC%89#5-maio-%E3%81%AE%E7%9B%B4%E6%8E%A5%E5%88%A9%E7%94%A8%E3%81%A7%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2id%E3%82%922%E3%81%A4%E4%BB%A5%E4%B8%8A%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B)
 
 
-## 1. AdMob メディエーションで maio を連携 × maio を直接利用
+## 1. AdMobメディエーションで maio を連携 × maio を直接利用
 
-AdMob メディエーションで maio を配信する方法は、AdMob のドキュメントをご確認ください。
+AdMobメディエーションで maio を配信する方法は、AdMob のドキュメントをご確認ください。
 
 **AdMob の実装方法**
 - [スタートガイド](https://developers.google.com/admob/ios/quick-start?hl=ja)  
 - [動画リワード広告](https://developers.google.com/admob/ios/rewarded-video?hl=ja)  
 - [インタースティシャル広告](https://developers.google.com/admob/ios/interstitial?hl=ja)  
 
-**AdMob メディエーションと maio の連携方法**
+**AdMobメディエーションと maio の連携方法**
 - [maio と AdMobメディエーションの統合](https://developers.google.com/admob/ios/mediation/maio?hl=ja)  
 
-以降は、AdMob メディエーションにて maio が配信できるプロジェクトに maio をメディエーション無しで直接呼び出して使用する為の手順です。
+以降は、AdMobメディエーションにて maio が配信できるプロジェクトに maio をメディエーション無しで直接呼び出して使用する為の手順です。
 
 ### 1-1. maio SDK の導入
 [maio と AdMobメディエーションの統合](https://developers.google.com/admob/ios/mediation/maio?hl=ja) の "Step 3: Import the maio SDK and adapter" にて maio SDK とアダプターを導入済みの場合、追加で maio SDK の導入は不要です。  
 
 ### 1-2. 広告の表示方法
-※AdMob メディエーションと maio を併用する場合、maio SDK v1.3.0 以降、メディアID を分けずに使用できます。**（※iOSのみ）**  
+※AdMobメディエーションと maio を併用する場合、maio SDK v1.3.0 以降、メディアID を分けずに使用できます。**（※iOSのみ）**  
 
 **ゾーンを複数使用する場合は、再生時やデリゲート使用時にゾーンIDを確認して実装するようにしてください。**
 
@@ -55,7 +55,7 @@ AdMob メディエーションで maio を配信する方法は、AdMob のド�
 @implementation AppDelegate
 
 // maio から発行されるメディアIDに差し替えてください
-// メディアID は AdMob メディエーションで使用しているID と同じものを使用できます
+// メディアID は AdMobメディエーションで使用しているID と同じものを使用できます
 NSString * const MAIO_MEDIA_ID = @"DemoPublisherMedia";
 // AdMob から発行される App ID に差し替えてください
 NSString * const ADMOB_APP_ID = @"ca-app-pub-3940256099942544~1458002511";
@@ -84,7 +84,7 @@ NSString * const ADMOB_APP_ID = @"ca-app-pub-3940256099942544~1458002511";
 // ... 略 ...
 
 // maio から発行されるゾーンID に差し替えてください
-// ゾーンID は AdMob メディエーションで使用しているID とは別に新しく作成してください
+// ゾーンID は AdMobメディエーションで使用しているID とは別に新しく作成してください
 NSString * const MAIO_ZONE_ID = @"DemoPublisherZone";
 // AdMob から発行される広告ユニットID に差し替えてください
 NSString * const ADMOB_AD_UNIT_ID = @"ca-app-pub-3940256099942544/1712485313";
@@ -151,7 +151,7 @@ NSString * const ADMOB_AD_UNIT_ID = @"ca-app-pub-3940256099942544/1712485313";
 ## 2. SSP で maio を連携 × maio を直接利用
 
 ### 2-1. maio SDK の導入
-maio SDK は SSPで導入されたものを使います。新しく maio SDK を追加する必要はありません。
+maio SDK は SSP で導入されたものを使います。新しく追加する必要はありません。
 
 ### 2-2. 広告の表示方法
 SSP の実装方法につきましては、各 SSP のドキュメントをご確認ください。  
@@ -260,10 +260,10 @@ NSString * const MAIO_ZONE_ID = @"DemoPublisherZone";
 ```
 
 
-## 3. SSP で maio を連携 × AdMob メディエーションで maio を連携
-AdMob メディエーションの maio 連携アダプターは複数のメディアIDにて maio が配信できるよう対応しておりますので、理論上は両方で maio 
+## 3. SSP で maio を連携 × AdMobメディエーションで maio を連携
+AdMobメディエーションの maio 連携アダプターは複数のメディアIDにて maio が配信できるよう対応しておりますので、理論上は両方で maio 
 が使用可能です。
-実装方法は SSP のAdMob メディエーションとの連携方法をご確認ください。
+実装方法は SSP のAdMobメディエーションとの連携方法をご確認ください。
 
 
 ## 4. SSP1 で maioを連携 × SSP2 で maioを連携
