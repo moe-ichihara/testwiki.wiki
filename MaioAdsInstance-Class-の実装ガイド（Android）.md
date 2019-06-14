@@ -225,7 +225,7 @@ import jp.maio.sdk.android.MaioAdsListener;
 
 public class MainActivity extends AppCompatActivity {
 
-    // maio から発行されるメディアID、ゾーンIDに差し替えてください
+    // maio から発行されるメディアID 、ゾーンID に差し替えてください
     private final String MEDIA_ID = "DemoPublisherMediaForAndroid";
     private final String ZONE_ID = "DemoPublisherZoneForAndroid";
 
@@ -246,7 +246,7 @@ public class MainActivity extends AppCompatActivity {
         maioInit();
         maioInit2();
 
-        // 1つめのメディアIDに紐づくゾーンIDで表示する
+        // 1つめのメディアID に紐づくゾーンID で表示する
         maioShow = findViewById(R.id.button1);
         maioShow.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -257,7 +257,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // 2つめのメディアIDに紐づくゾーンIDで表示する
+        // 2つめのメディアID に紐づくゾーンID で表示する
         maioShow2 = findViewById(R.id.button2);
         maioShow2.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -271,7 +271,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void maioInit() {
 
-        // 1つめのメディアIDで初期化を開始します
+        // 1つめのメディアID で初期化を開始します
         maio = MaioAds.initWithNonDefaultMediaId(MainActivity.this,MEDIA_ID, new MaioAdsListener() {
 
             @Override
@@ -293,7 +293,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void maioInit2() {
 
-        // 2つめのメディアIDで初期化を開始します
+        // 2つめのメディアID で初期化を開始します
         maio2 = MaioAds.initWithNonDefaultMediaId(MainActivity.this,MEDIA_ID2, new MaioAdsListener() {
 
             @Override
