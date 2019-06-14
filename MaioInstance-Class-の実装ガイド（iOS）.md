@@ -263,7 +263,7 @@ NSString * const MAIO_ZONE_ID = @"DemoPublisherZone";
 ## 3. SSP で maio を連携 × AdMob メディエーションで maio を連携
 AdMob メディエーションの maio 連携アダプターは複数のメディアIDにて maio が配信できるよう対応しておりますので、理論上は両方で maio 
 が使用可能です。
-実装方法はSSP のAdMob メディエーションとの連携方法を参照ください。
+実装方法は SSP のAdMob メディエーションとの連携方法をご確認ください。
 
 
 ## 4. SSP1 で maioを連携 × SSP2 で maioを連携
