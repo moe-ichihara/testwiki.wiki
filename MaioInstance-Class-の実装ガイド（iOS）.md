@@ -27,7 +27,15 @@ AdMobメディエーションで maio を配信するには以下のガイドを
 
 - AdMobメディエーションと maio の連携方法
     - [maio と AdMobメディエーションの統合（iOS）](https://developers.google.com/admob/ios/mediation/maio?hl=ja)  
-※ "Step 3: Import the maio SDK and adapter" で CocoaPods を使って導入する場合は、Podfile に追加されている`MaioSDK`は不要ですので削除してください。手動で追加する場合は、アダプターのみ導入してください。
+※ "Step 3: Import the maio SDK and adapter" で CocoaPods にて `'GoogleMobileAdsMediationMaio'` でインストールを行うと maio SDK とアダプターが合わせてインストールできますので `'MaioSDK'` はコメントアウトするか削除してください。
+
+```
+# maio SDK
+# pod 'MaioSDK'
+
+# maio SDK とアダプターが一緒にインストールされる
+pod 'GoogleMobileAdsMediationMaio'
+```
 
 ### 1-2. 広告の表示方法
 ※AdMobメディエーションと maio を併用する場合、maio SDK v1.3.0 以降、メディアID を分けずに使用できます。**（※iOSのみ）**  
