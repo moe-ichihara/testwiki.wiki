@@ -21,12 +21,12 @@ maio SDK とアダプターは最新版をお使いください。
 AdMobメディエーションで maio を配信するには以下のガイドをご利用ください。
 
 - AdMob の実装方法
-    - [スタートガイド](https://developers.google.com/admob/ios/quick-start?hl=ja)  
-    - [動画リワード広告](https://developers.google.com/admob/ios/rewarded-video?hl=ja)  
-    - [インタースティシャル広告](https://developers.google.com/admob/ios/interstitial?hl=ja)  
+    - [スタートガイド（iOS）](https://developers.google.com/admob/ios/quick-start?hl=ja)  
+    - [動画リワード広告（iOS）](https://developers.google.com/admob/ios/rewarded-video?hl=ja)  
+    - [インタースティシャル広告（iOS）](https://developers.google.com/admob/ios/interstitial?hl=ja)  
 
 - AdMobメディエーションと maio の連携方法
-    - [maio と AdMobメディエーションの統合](https://developers.google.com/admob/ios/mediation/maio?hl=ja)  
+    - [maio と AdMobメディエーションの統合（iOS）](https://developers.google.com/admob/ios/mediation/maio?hl=ja)  
 ※ "Step 3: Import the maio SDK and adapter" で CocoaPod を使って導入する場合は、Podfileに追加されている`MaioSDK`は不要ですので削除してください。手動で追加する場合は、アダプターのみ導入してください。
 
 ### 1-2. 広告の表示方法
