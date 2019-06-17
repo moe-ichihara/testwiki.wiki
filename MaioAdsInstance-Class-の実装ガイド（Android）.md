@@ -28,8 +28,7 @@ AdMobメディエーションで maio を配信するには以下のガイドを
 - AdMobメディエーションと maio の連携 
     - [maio と AdMobメディエーションの統合（Android）](https://developers.google.com/admob/android/mediation/maio?hl=ja)  
 ※ "Step 3: Import the maio SDK and adapter" はアダプターのみ導入してください。  
-※ 新しい maio SDK がリリースされた後、対応したアダプターが maio SDK のバージョンと合わせてリリースされます。  
-　 maio SDK とアダプターはバージョンを合わせてお使いください。
+※ 新しい maio SDK がリリースされた後、対応したアダプターが maio SDK のバージョンと合わせてリリースされます。maio SDK とアダプターはバージョンを合わせてお使いください。
 
 **maio SDK と maio AdMob Mediation Adapter のバージョン（maio SDK v1.1.8の場合）**
 ```gradle
@@ -191,6 +190,7 @@ SSP の実装方法につきましては、各 SSP のドキュメントをご�
 
 maio を実装する際は`initWithNonDefaultMediaId()`を使用してSDK を初期化します。  
 
+メディアIDは SSP と maio の直接利用で別のIDを使用してください。  
 実装方法については以下を参考に実装してください。
 
 - [initWithNonDefaultMediaId()（API Reference）](https://github.com/imobile-maio/maio-Android-SDK/wiki/API-Reference#initwithnondefaultmediaidactivity-activity-string-mediaid-maioadslistener-listener)
@@ -200,6 +200,8 @@ maio を実装する際は`initWithNonDefaultMediaId()`を使用してSDK を初
 ## 3. SSP で maio を連携 × AdMobメディエーションで maio を連携
 AdMobメディエーションの maio 連携アダプターは複数のメディアIDにて maio が配信できるよう対応しております。  
 実装方法は SSP の AdMobメディエーションとの連携方法をご確認ください。
+
+メディアIDは SSP と AdMobメディエーションで別のIDを使用してください。  
 
 
 ## 4. SSP1 で maioを連携 × SSP2 で maioを連携
