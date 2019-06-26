@@ -217,6 +217,7 @@ maio SDK は 1つ導入してください。
 
 // MaioInstanceを保持するためのプロパティを宣言します
 @property (nonatomic) MaioInstance *maioInstance;
+@property (nonatomic) MaioInstance *maioInstance2;
 
 @end
 ```
