@@ -2,7 +2,7 @@ maio は、以下の SSP、広告メディエーション サービスと連携�
 
 ### メディエーションサービス
 
-- [AdMob（Integrating maio with Mediation）](https://developers.google.com/admob/android/mediation/maio)  
+- [AdMob](https://developers.google.com/admob/android/mediation/maio)  
 - [ironSource](https://developers.ironsrc.com/ironsource-mobile/android/maio-mediation-integration-guide/)
 
 ### SSP
