@@ -1,3 +1,12 @@
+maio は AdMobメディエーション など、いくつかのメディエーション サービス や SSP と連携しております。
+
+ここでは、複数のメディエーション サービス や SSP をアプリに実装し、複数のネットワーク経路で maio を利用する場合の実装方法をご案内します。
+
+## maio 連携パートナー
+
+maio の連携パートナーは[こちら](https://github.com/moe-ichihara/testwiki/wiki/%E9%80%A3%E6%90%BA%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E3%83%BC%EF%BC%88Android%EF%BC%89)から確認できます。
+
+
 ## もくじ
 
 1. [AdMobメディエーションで maio を連携 × maio を直接利用](https://github.com/moe-ichihara/testwiki/wiki/MaioAdsInstance-Class-%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88Android%EF%BC%89#1-admob%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%A7-maio-%E3%82%92%E9%80%A3%E6%90%BA--maio-%E3%82%92%E7%9B%B4%E6%8E%A5%E5%88%A9%E7%94%A8)
@@ -28,7 +37,7 @@ AdMobメディエーションで maio を配信するには以下のガイドを
 - AdMobメディエーションと maio の連携 
     - [maio と AdMobメディエーションの統合（Android）](https://developers.google.com/admob/android/mediation/maio?hl=ja)  
 ※ "Step 3: Import the maio SDK and adapter" はアダプターのみ導入してください。  
-※ 新しい maio SDK がリリースされた後、対応したアダプターが maio SDK のバージョンと合わせてリリースされます。maio SDK とアダプターはバージョンを合わせてお使いください。
+※ maio SDK とアダプターはバージョンを合わせてお使いください。新しい maio SDK がリリースされた後、対応したアダプターが maio SDK のバージョンと合わせてリリースされる為です。
 
 **maio SDK と maio AdMob Mediation Adapter のバージョン（maio SDK v1.1.8の場合）**
 ```gradle
@@ -63,7 +72,9 @@ public class MainActivity extends AppCompatActivity {
     private final String MEDIA_ID = "DemoPublisherMediaForAndroid";
     private final String ZONE_ID = "DemoPublisherZoneSkippableForAndroid";
 
+    // この例では AdMob のテスト広告ユニットID を使用しています
     // AdMob から発行される App ID、広告ユニットID に差し替えてください
+    // テストデバイスを有効にすると、AdMob から発行される App ID、広告ユニットID で maio のテスト広告が流れます。
     private final String ADMOB_APP_ID = "ca-app-pub-3940256099942544~3347511713";
     private final String ADMOB_AD_UNIT_ID = "ca-app-pub-3940256099942544/5224354917";
 
