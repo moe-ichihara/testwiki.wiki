@@ -1,25 +1,12 @@
-例として、下記のような実装をする場合の基本となるガイドです。
-
-- SSP もしくはメディエーションサービスと maio を連携しながら、直接 maio も呼び出して使う場合
-- 複数の SSP もしくはメディエーションサービスで maio を使う場合
-- メディアID を1つのアプリで複数使う場合
-
-#### 導入のポイント
-
-- SSP もしくはメディエーションサービスにて maio を使用する場合、メディアIDはお使いになるアドプラットフォーム毎に作成する必要があります。  
-- Get Started に記載された実装例は Maio Class を使用していますが、Maio Class で2つ以上のメディアIDを使用する事はできません。  
-複数のメディアIDを使う場合は、MaioInstance Class を使用します。  
-
-- maio SDK は 1つ導入してください。
-
+[Implementation](https://github.com/imobile-maio/maio-Android-SDK/wiki/Implementation) では Maio Class を使用していますが、Maio Class で2つ以上のメディアIDを使用する事はできません。  
+2つ以上のメディアIDを使う場合は、MaioInstance Class を使用します。（※メディアIDが2つ以上になる例は[こちら](https://github.com/moe-ichihara/testwiki/wiki/%E8%A4%87%E6%95%B0%E3%81%AE%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3-%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9-%E3%82%82%E3%81%97%E3%81%8F%E3%81%AF-SSP-%E3%81%A7maio%E3%82%92%E9%85%8D%E4%BF%A1%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%EF%BC%88Android%EF%BC%89)）
 
 ### 広告の表示方法
 
-2つ以上のメディアIDを使用する場合は、`initWithNonDefaultMediaId()` で初期化します。  
-※メディアIDが複数になるパターンは例えば[こちら](https://github.com/moe-ichihara/testwiki/wiki/%E8%A4%87%E6%95%B0%E3%81%AE%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3-%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9-%E3%82%82%E3%81%97%E3%81%8F%E3%81%AF-SSP-%E3%81%A7maio%E3%82%92%E9%85%8D%E4%BF%A1%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%EF%BC%88Android%EF%BC%89)
+MaioInstance Class を使用する場合は、`initWithNonDefaultMediaId()` で初期化します。  
 
-既に`init()`で実装されている場合、既存のソースコードを変更する必要はありません。  
-2つめ以降のメディアIDでは `initWithNonDefaultMediaId()` をお使いください。
+既に片方のメディアIDを`init()`で初期化している場合、既存のソースコードを変更する必要はありません。  
+2つめ以降のメディアIDで `initWithNonDefaultMediaId()` をお使いください。
 
 ```java
 // Maio のインポート
