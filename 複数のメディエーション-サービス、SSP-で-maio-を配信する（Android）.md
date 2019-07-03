@@ -1,6 +1,6 @@
-maio は AdMobメディエーション など、いくつかのメディエーション サービス や SSP と連携しております。
+maio は AdMobメディエーション などいくつかのメディエーション サービス や SSP と連携しております。  
+異なるメディエーション サービス や SSP をアプリ内で併用し、それぞれのネットワーク経路で maio を利用する場合の実装ガイドです。
 
-ここでは、複数のメディエーション サービス や SSP をアプリに実装し、複数のネットワーク経路で maio を利用する場合の実装方法をご案内します。
 
 ## maio 連携パートナー
 
@@ -16,6 +16,8 @@ maio の連携パートナーは[こちら](https://github.com/moe-ichihara/test
 5. [maio の直接利用でメディアIDを2つ以上使用する](https://github.com/moe-ichihara/testwiki/wiki/MaioAdsInstance-Class-%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88Android%EF%BC%89#5-maio-%E3%81%AE%E7%9B%B4%E6%8E%A5%E5%88%A9%E7%94%A8%E3%81%A7%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2id%E3%82%922%E3%81%A4%E4%BB%A5%E4%B8%8A%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B)
 
 ## 1. AdMobメディエーションで maio を連携 × maio を直接利用
+
+事前準備として、メディアIDは AdMobメディエーションと maio の直接利用で分けて作成しておきます。
 
 ### 1-1. maio SDK の導入
 
@@ -205,7 +207,7 @@ maio を実装する際は`initWithNonDefaultMediaId()`を使用してSDK を初
 実装方法については以下を参考に実装してください。
 
 - [initWithNonDefaultMediaId()（API Reference）](https://github.com/imobile-maio/maio-Android-SDK/wiki/API-Reference#initwithnondefaultmediaidactivity-activity-string-mediaid-maioadslistener-listener)
-- [5.maio の直接利用でメディアIDを2つ以上使用する](https://github.com/moe-ichihara/testwiki/wiki/MaioAdsInstance-Class-%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88Android%EF%BC%89#5-maio-%E3%81%AE%E7%9B%B4%E6%8E%A5%E5%88%A9%E7%94%A8%E3%81%A7%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2id%E3%82%922%E3%81%A4%E4%BB%A5%E4%B8%8A%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B)
+- [MaioAdsInstance Class の実装ガイド](https://github.com/moe-ichihara/testwiki/wiki/MaioAdsInstance-Class-%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88Android%EF%BC%89)
 
 
 ## 3. SSP で maio を連携 × AdMobメディエーションで maio を連携
