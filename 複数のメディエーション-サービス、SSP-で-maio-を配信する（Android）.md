@@ -1,8 +1,6 @@
 maio は AdMobメディエーション などいくつかのメディエーション サービス や SSP と連携しています。  
 
-複数のメディエーション サービス や SSP をアプリ内で併用し、それぞれのネットワーク経路で maio を利用する場合は、以下を参考にしてください。
-
-※maio と連携している SSP は[こちら](https://github.com/moe-ichihara/testwiki/wiki/%E9%80%A3%E6%90%BA%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E3%83%BC%EF%BC%88Android%EF%BC%89)から確認できます
+複数のメディエーション サービス や SSP をアプリ内で併用し、それぞれのネットワーク経路で maio を利用する場合は、以下を参考にしてください。（maio と連携している SSP は[こちら](https://github.com/moe-ichihara/testwiki/wiki/%E9%80%A3%E6%90%BA%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E3%83%BC%EF%BC%88Android%EF%BC%89)）
 
 
 ## もくじ
@@ -14,7 +12,6 @@ maio は AdMobメディエーション などいくつかのメディエーシ�
 
 
 ## 1. AdMobメディエーションで maio を連携 × maio を直接利用
-
 メディアIDは AdMobメディエーションと maio の直接利用で別のIDを使用してください。
 
 ### 1-1. maio SDK の導入
@@ -47,7 +44,8 @@ dependencies {
 
 ### 1-2. 広告の表示方法
 
-この例では動画リワードで AdMobメディエーション、動画インタースティシャルで maio を表示しています。
+この例では動画リワードで AdMobメディエーション、動画インタースティシャルで maio を表示しています。  
+maio の直接利用では、`initWithNonDefaultMediaId()`を使用して maio SDK を初期化しています。  
 
 ```java
 // Maio のインポート
@@ -196,7 +194,7 @@ maio SDK は SSP で導入されたものを使います。新しく追加する
 
 ### 2-2. 広告の表示方法
 SSP の実装方法につきましては、各 SSP のドキュメントをご確認ください。  
-（maio と連携している SSP は[こちら](https://github.com/moe-ichihara/testwiki/wiki/%E9%80%A3%E6%90%BA%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E3%83%BC%EF%BC%88Android%EF%BC%89)から確認できます）
+（maio と連携している SSP は[こちら](https://github.com/moe-ichihara/testwiki/wiki/%E9%80%A3%E6%90%BA%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E3%83%BC%EF%BC%88Android%EF%BC%89)）
 
 maio を実装する際は`initWithNonDefaultMediaId()`を使用して SDK を初期化します。  
 
@@ -208,19 +206,22 @@ maio を実装する際は`initWithNonDefaultMediaId()`を使用して SDK を�
 
 
 ## 3. SSP で maio を連携 × AdMobメディエーションで maio を連携
-AdMobメディエーションの maio 連携アダプターは複数のメディアIDにて maio が配信できるよう対応しております。
-
-SSP の実装方法につきましては、各 SSP のドキュメントをご確認ください。  
-（maio と連携している SSP は[こちら](https://github.com/moe-ichihara/testwiki/wiki/%E9%80%A3%E6%90%BA%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E3%83%BC%EF%BC%88Android%EF%BC%89)から確認できます）
-
-AdMob の実装方法と maio 連携方法は[こちら](https://github.com/moe-ichihara/testwiki/wiki/%E8%A4%87%E6%95%B0%E3%81%AE%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3-%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%80%81SSP-%E3%81%A7-maio-%E3%82%92%E9%85%8D%E4%BF%A1%E3%81%99%E3%82%8B%EF%BC%88Android%EF%BC%89#maio-%E5%B0%8E%E5%85%A5%E6%B8%88%E3%81%BF%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%81%AB-admob%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%82%92%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B%E5%A0%B4%E5%90%88)
+AdMobメディエーションの maio 連携アダプターは複数のメディアIDにて maio が配信できるよう対応しておりますので、それぞれの実装ガイドに従って実装を行ってください。  
 
 メディアIDは SSP と AdMobメディエーションで別のIDを使用してください。  
 
+- maio と連携している SSP は[こちら](https://github.com/moe-ichihara/testwiki/wiki/%E9%80%A3%E6%90%BA%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E3%83%BC%EF%BC%88Android%EF%BC%89)
+
+- AdMob の実装方法と maio 連携方法は[こちら](https://github.com/moe-ichihara/testwiki/wiki/%E8%A4%87%E6%95%B0%E3%81%AE%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3-%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%80%81SSP-%E3%81%A7-maio-%E3%82%92%E9%85%8D%E4%BF%A1%E3%81%99%E3%82%8B%EF%BC%88Android%EF%BC%89#maio-%E5%B0%8E%E5%85%A5%E6%B8%88%E3%81%BF%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%81%AB-admob%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%82%92%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B%E5%A0%B4%E5%90%88)
+
 
 ## 4. SSP1 で maioを連携 × SSP2 で maioを連携
-複数のメディアIDにて maio が使用可能かどうか、各 SSP へお問い合わせください。
-（maio と連携している SSP は[こちら](https://github.com/moe-ichihara/testwiki/wiki/%E9%80%A3%E6%90%BA%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E3%83%BC%EF%BC%88Android%EF%BC%89)から確認できます）
+どちらか片方の SSP が MaioAdsInstance Class に対応している場合、実装が可能です。
+
+※MaioAdsInstance Class については[こちら](https://github.com/moe-ichihara/testwiki/wiki/MaioAdsInstance-Class-%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88Android%EF%BC%89)
+
+maioでは、各 SSP が MaioAdsInstance Class に対応しているかどうかを把握しておりませんので、お使いの SSP が 対応しているかどうかにつきましては、お手数ですが各 SSP へお問い合わせください。  
+（maio と連携している SSP は[こちら](https://github.com/moe-ichihara/testwiki/wiki/%E9%80%A3%E6%90%BA%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E3%83%BC%EF%BC%88Android%EF%BC%89)）
 
 
 ## リスナーについて
