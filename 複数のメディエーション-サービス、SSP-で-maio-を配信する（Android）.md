@@ -215,7 +215,7 @@ AdMobメディエーションの maio 連携アダプターは複数のメディ
 SSP の実装方法につきましては、各 SSP のドキュメントをご確認ください。  
 （maio と連携している SSP は[こちら](https://github.com/moe-ichihara/testwiki/wiki/%E9%80%A3%E6%90%BA%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E3%83%BC%EF%BC%88Android%EF%BC%89)から確認できます）
 
-AdMob の実装方法と maio 連携方法は[こちら](https://github.com/moe-ichihara/testwiki/wiki/%E8%A4%87%E6%95%B0%E3%81%AE%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3-%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%80%81SSP-%E3%81%A7-maio-%E3%82%92%E9%85%8D%E4%BF%A1%E3%81%99%E3%82%8B%EF%BC%88Android%EF%BC%89/_edit#maio-%E5%B0%8E%E5%85%A5%E6%B8%88%E3%81%BF%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%81%AB-admob%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%82%92%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B%E5%A0%B4%E5%90%88)よりご確認いただけます。
+AdMob の実装方法と maio 連携方法は[こちら](https://github.com/moe-ichihara/testwiki/wiki/%E8%A4%87%E6%95%B0%E3%81%AE%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3-%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%80%81SSP-%E3%81%A7-maio-%E3%82%92%E9%85%8D%E4%BF%A1%E3%81%99%E3%82%8B%EF%BC%88Android%EF%BC%89#maio-%E5%B0%8E%E5%85%A5%E6%B8%88%E3%81%BF%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%81%AB-admob%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%82%92%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B%E5%A0%B4%E5%90%88)
 
 メディアIDは SSP と AdMobメディエーションで別のIDを使用してください。  
 
