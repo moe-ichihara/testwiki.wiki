@@ -1,13 +1,9 @@
 maio は AdMobメディエーション などいくつかのメディエーション サービス や SSP と連携しています。  
 
-複数のメディエーション サービス や SSP をアプリ内で併用し、それぞれのネットワーク経路で maio を利用する場合の実装ガイドです。
-
-## maio 連携パートナー
-
-maio の連携パートナーは[こちら](https://github.com/moe-ichihara/testwiki/wiki/%E9%80%A3%E6%90%BA%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E3%83%BC%EF%BC%88Android%EF%BC%89)から確認できます。
+複数のメディエーション サービス や SSP をアプリ内で併用し、それぞれのネットワーク経路で maio を利用する場合は、以下を参考にしてください。
 
 
-## 連携パターン
+## もくじ
 
 1. [AdMobメディエーションで maio を連携 × maio を直接利用](https://github.com/moe-ichihara/testwiki/wiki/%E8%A4%87%E6%95%B0%E3%81%AE%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3-%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%80%81SSP-%E3%81%A7-maio-%E3%82%92%E9%85%8D%E4%BF%A1%E3%81%99%E3%82%8B%EF%BC%88Android%EF%BC%89#1-admob%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%A7-maio-%E3%82%92%E9%80%A3%E6%90%BA--maio-%E3%82%92%E7%9B%B4%E6%8E%A5%E5%88%A9%E7%94%A8)
 2. [SSP で maio を連携 × maio を直接利用](https://github.com/moe-ichihara/testwiki/wiki/%E8%A4%87%E6%95%B0%E3%81%AE%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3-%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%80%81SSP-%E3%81%A7-maio-%E3%82%92%E9%85%8D%E4%BF%A1%E3%81%99%E3%82%8B%EF%BC%88Android%EF%BC%89#2-ssp-%E3%81%A7-maio-%E3%82%92%E9%80%A3%E6%90%BA--maio-%E3%82%92%E7%9B%B4%E6%8E%A5%E5%88%A9%E7%94%A8)
