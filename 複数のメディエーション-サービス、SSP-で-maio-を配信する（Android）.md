@@ -2,6 +2,8 @@ maio は AdMobメディエーション などいくつかのメディエーシ�
 
 複数のメディエーション サービス や SSP をアプリ内で併用し、それぞれのネットワーク経路で maio を利用する場合は、以下を参考にしてください。
 
+※maio と連携している SSP は[こちら](https://github.com/moe-ichihara/testwiki/wiki/%E9%80%A3%E6%90%BA%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E3%83%BC%EF%BC%88Android%EF%BC%89)から確認できます
+
 
 ## もくじ
 
