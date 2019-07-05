@@ -1,7 +1,3 @@
-[Implementation](https://github.com/imobile-maio/maio-Android-SDK/wiki/Implementation) では Maio Class を使用していますが、Maio Class で2つ以上のメディアIDを使用する事はできません。  
-2つ以上のメディアIDを使う場合は、MaioInstance Class を使用します。（※メディアIDが2つ以上になる例は[こちら](https://github.com/moe-ichihara/testwiki/wiki/%E8%A4%87%E6%95%B0%E3%81%AE%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3-%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9-%E3%82%82%E3%81%97%E3%81%8F%E3%81%AF-SSP-%E3%81%A7maio%E3%82%92%E9%85%8D%E4%BF%A1%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%EF%BC%88Android%EF%BC%89)）
-
-
 ### maio SDK の導入
 
 - Gradleで導入する場合は[こちら](https://github.com/imobile-maio/maio-Android-SDK#maio-sdk%E3%81%AE%E5%8F%96%E5%BE%97getting-maio-sdk)  
@@ -10,7 +6,7 @@
 
 ### 広告の表示方法
 
-MaioInstance Class を使用する場合は、`initWithNonDefaultMediaId()` で初期化します。  
+2つ以上のメディアID を使用する場合は、`initWithNonDefaultMediaId()` で初期化します。  
 
 既に片方のメディアIDを`init()`で初期化している場合、既存のソースコードを変更する必要はありません。  
 2つめ以降のメディアIDで `initWithNonDefaultMediaId()` をお使いください。
