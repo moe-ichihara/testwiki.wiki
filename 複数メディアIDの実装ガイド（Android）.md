@@ -7,9 +7,10 @@
 ### 広告の表示方法
 
 2つ以上のメディアID を使用する場合は、`initWithNonDefaultMediaId()` で初期化します。  
+以下は、2つのメディアIDを `initWithNonDefaultMediaId()` を使って初期化するサンプルコードです。
 
-既に片方のメディアIDを`init()`で初期化している場合、既存のソースコードを変更する必要はありません。  
-2つめ以降のメディアIDで `initWithNonDefaultMediaId()` をお使いください。
+- `initWithNonDefaultMediaId()`は複数使用できます。
+- `init()`と`initWithNonDefaultMediaId()`は一緒に使用できますが、`init()`は複数使用できません。
 
 ```java
 // Maio のインポート
