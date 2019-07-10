@@ -199,6 +199,8 @@ maio を実装する際は `init()` ではなく `initWithNonDefaultMediaId()` �
 
 - [maio と AdMobメディエーションの統合](https://developers.google.com/admob/android/mediation/maio?hl=ja)はこちら
 - SSP の実装は各 SSP の実装ガイドに従ってください。
+（maio と連携している SSP は[こちら](https://github.com/moe-ichihara/testwiki/wiki/%E9%80%A3%E6%90%BA%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E3%83%BC%EF%BC%88Android%EF%BC%89)）
+
 
 ## 4. SSP1（maio） × SSP2（maio） 実装
 どちらか片方の SSP が [複数メディアIDの実装](https://github.com/moe-ichihara/testwiki/wiki/%E8%A4%87%E6%95%B0%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2ID%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88Android%EF%BC%89) に対応している場合、実装が可能です。
