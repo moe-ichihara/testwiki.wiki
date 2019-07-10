@@ -1,4 +1,4 @@
-## maio 配信パターン
+## maio 使用パターン
 
 1. [AdMobメディエーション（maio） × maio 実装](https://github.com/moe-ichihara/testwiki/wiki/%E8%A4%87%E6%95%B0%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3-%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%80%81SSP%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88iOS%EF%BC%89#1-admob%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3maio--maio-%E5%AE%9F%E8%A3%85)
 2. [SSP（maio） × maio 実装](https://github.com/moe-ichihara/testwiki/wiki/%E8%A4%87%E6%95%B0%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3-%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%80%81SSP%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88iOS%EF%BC%89#2-sspmaio--maio-%E5%AE%9F%E8%A3%85)
