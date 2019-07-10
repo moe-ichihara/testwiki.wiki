@@ -2,7 +2,7 @@
 
 - AdMob
     - [スタートガイド](https://developers.google.com/admob/android/quick-start?hl=ja)  
-    - [AdMobメディエーションと maio の連携](https://developers.google.com/admob/android/mediation/maio)  
+    - [Integrating maio with Mediation](https://developers.google.com/admob/android/mediation/maio)  
 - ironSource
     - [Android SDK Integration](https://developers.ironsrc.com/ironsource-mobile/android/android-sdk/)
     - [Maio Mediation Integration Guide](https://developers.ironsrc.com/ironsource-mobile/android/maio-mediation-integration-guide/)
