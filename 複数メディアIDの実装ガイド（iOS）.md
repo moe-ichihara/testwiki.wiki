@@ -7,10 +7,10 @@
 ### 2. 広告の表示方法
 
 2つ以上のメディアID を使用する場合は、`startWithNonDefaultMediaId:delegate:` で初期化します。  
-以下は、2つのメディアIDを `startWithNonDefaultMediaId:delegate:` を使って初期化するサンプルコードです。
+以下は、2つのメディアIDを使って初期化するサンプルコードです。
 
 - `startWithNonDefaultMediaId:delegate:`は複数使用できます。
-- `startWithMediaId:delegate:`と`startWithNonDefaultMediaId:delegate:`は一緒に使用できますが、`init()`は複数使用できません。
+- `startWithMediaId:delegate:`と`startWithNonDefaultMediaId:delegate:`は一緒に使用できますが、`startWithMediaId:delegate:`は複数使用できません。
 
 **ゾーンを複数使用する場合は、再生時やデリゲート使用時にゾーンIDを確認して実装するようにしてください。**
 
