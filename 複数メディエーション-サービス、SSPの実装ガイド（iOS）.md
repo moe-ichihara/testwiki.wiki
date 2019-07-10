@@ -156,7 +156,7 @@ maio SDK は SSP で導入されたものを使います。新しく追加する
 
 ### 2-2. 広告の表示方法
 maio を実装する際は `startWithMediaId:delegate:` ではなく `startWithNonDefaultMediaId:delegate:` を使用して SDK を初期化します。  
-`startWithNonDefaultMediaId:delegate:` の使用方法については以下を参考にしてください。  
+実装方法については以下を参考にしてください。  
 SSP と maio の直接利用でメディアIDは別のIDを使用してください。  
 
 - [startWithNonDefaultMediaId:delegate:（API Reference）](https://github.com/imobile-maio/maio-iOS-SDK/wiki/API-Reference#-startwithnondefaultmediaiddelegate)
