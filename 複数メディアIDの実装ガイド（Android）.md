@@ -1,10 +1,10 @@
-### maio SDK の導入
+### 1. maio SDK の導入
 
 - Gradleで導入する場合は[こちら](https://github.com/imobile-maio/maio-Android-SDK#maio-sdk%E3%81%AE%E5%8F%96%E5%BE%97getting-maio-sdk)  
 - 手動で導入する場合は[こちら](https://github.com/imobile-maio/maio-Android-SDK/wiki/Project-Setup---Android-Studio)
 
 
-### 広告の表示方法
+### 2. 広告の表示方法
 
 2つ以上のメディアID を使用する場合は、`initWithNonDefaultMediaId()` で初期化します。  
 以下は、2つのメディアIDを `initWithNonDefaultMediaId()` を使って初期化するサンプルコードです。
