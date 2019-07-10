@@ -16,12 +16,12 @@
 AdMobメディエーションに maio を導入する方法は以下のガイドをご利用ください。
 
 - AdMob の実装
-    - [スタートガイド（Android）](https://developers.google.com/admob/android/quick-start?hl=ja)  
-    - [動画リワード広告（Android）](https://developers.google.com/admob/android/rewarded-video?hl=ja)  
-    - [インタースティシャル広告（Android）](https://developers.google.com/admob/android/interstitial?hl=ja)  
+    - [スタートガイド](https://developers.google.com/admob/android/quick-start?hl=ja)  
+    - [動画リワード広告](https://developers.google.com/admob/android/rewarded-video?hl=ja)  
+    - [インタースティシャル広告](https://developers.google.com/admob/android/interstitial?hl=ja)  
 
 - AdMobメディエーションに maio を導入する
-    - [maio と AdMobメディエーションの統合（Android）](https://developers.google.com/admob/android/mediation/maio?hl=ja)  
+    - [maio と AdMobメディエーションの統合](https://developers.google.com/admob/android/mediation/maio?hl=ja)  
 ※ "Step 3: Import the maio SDK and adapter" はアダプターのみ導入してください。  
 ※ maio SDK とアダプターはバージョンを合わせてお使いください。新しい maio SDK がリリースされた後、対応したアダプターが maio SDK のバージョンと合わせてリリースされる為です。
 
