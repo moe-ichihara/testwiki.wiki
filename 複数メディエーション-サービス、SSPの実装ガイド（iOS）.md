@@ -17,12 +17,12 @@
 AdMobメディエーションに maio を導入する方法は以下のガイドをご利用ください。
 
 - AdMob の実装方法
-    - [スタートガイド（iOS）](https://developers.google.com/admob/ios/quick-start?hl=ja)  
-    - [動画リワード広告（iOS）](https://developers.google.com/admob/ios/rewarded-video?hl=ja)  
-    - [インタースティシャル広告（iOS）](https://developers.google.com/admob/ios/interstitial?hl=ja)  
+    - [スタートガイド](https://developers.google.com/admob/ios/quick-start?hl=ja)  
+    - [動画リワード広告](https://developers.google.com/admob/ios/rewarded-video?hl=ja)  
+    - [インタースティシャル広告](https://developers.google.com/admob/ios/interstitial?hl=ja)  
 
 - AdMobメディエーションと maio の連携方法
-    - [maio と AdMobメディエーションの統合（iOS）](https://developers.google.com/admob/ios/mediation/maio?hl=ja)  
+    - [maio と AdMobメディエーションの統合](https://developers.google.com/admob/ios/mediation/maio?hl=ja)  
 ※ "Step 3: Import the maio SDK and adapter" にて CocoaPods を使ってアダプターを導入する場合、 `'GoogleMobileAdsMediationMaio'` でインストールを行うと maio SDK とアダプターが同時にインストールされますので `'MaioSDK'` はコメントアウトするか削除してください。
 
 ```
