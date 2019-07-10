@@ -187,22 +187,21 @@ maio SDK は SSP で導入されたものを使います。新しく追加する
 
 ### 2-2. 広告の表示方法
 maio を実装する際は `init()` ではなく `initWithNonDefaultMediaId()` を使用して SDK を初期化します。  
-
+`initWithNonDefaultMediaId()` の使用方法については以下を参考にしてください。  
 メディアIDは SSP と maio の直接利用で別のIDを使用してください。  
-実装方法については以下を参考に実装してください。
 
 - [initWithNonDefaultMediaId()（API Reference）](https://github.com/imobile-maio/maio-Android-SDK/wiki/API-Reference#initwithnondefaultmediaidactivity-activity-string-mediaid-maioadslistener-listener)
 - [複数メディアIDの実装ガイド](https://github.com/moe-ichihara/testwiki/wiki/%E8%A4%87%E6%95%B0%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2ID%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88Android%EF%BC%89)
 
 
 ## 3. SSP（maio） × AdMobメディエーション（maio） 実装
-メディアIDは SSP と AdMobメディエーションで別のIDを使用してください。その他の注意点はございません。
+メディアIDは SSP と AdMobメディエーションで別のIDを使用してください。  
 
-※[maio と AdMobメディエーションの統合](https://developers.google.com/admob/android/mediation/maio?hl=ja)はこちら
-
+- [maio と AdMobメディエーションの統合](https://developers.google.com/admob/android/mediation/maio?hl=ja)はこちら
+- SSP の実装は各 SSP の実装ガイドに従ってください。
 
 ## 4. SSP1（maio） × SSP2（maio） 実装
-どちらか片方の SSP が [複数メディアIDの実装](https://github.com/moe-ichihara/testwiki/wiki/MaioAdsInstance-Class-%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88Android%EF%BC%89) に対応している場合、実装が可能です。
+どちらか片方の SSP が [複数メディアIDの実装](https://github.com/moe-ichihara/testwiki/wiki/%E8%A4%87%E6%95%B0%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2ID%E3%81%AE%E5%AE%9F%E8%A3%85%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%88Android%EF%BC%89) に対応している場合、実装が可能です。
 
 お使いの SSP が 対応しているかどうかにつきましては各 SSP へお問い合わせください。  
 （maio と連携している SSP は[こちら](https://github.com/moe-ichihara/testwiki/wiki/%E9%80%A3%E6%90%BA%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E3%83%BC%EF%BC%88Android%EF%BC%89)）
