@@ -151,6 +151,8 @@ NSString * const ADMOB_AD_UNIT_ID = @"ca-app-pub-3940256099942544/1712485313";
 
 ## 2. SSP（maio） × maio 実装
 
+このガイドでは、前提として、既にSSPでmaioを配信している方を対象とします。
+
 ### 2-1. maio SDK の導入
 maio SDK は SSP で導入されたものを使います。新しく追加する必要はありません。
 
