@@ -54,10 +54,6 @@
     - <a href="#Support-1">ヒアリングシート</a>
     - <a href="#Support-2">技術的なお問い合わせはmaio techサポートフォームへ</a>
 
-<a href="#mokuji">▲ Page Top</a>
-
----
-
 ## maio について
 
 ### <a id="cache">キャッシュについて</a>
