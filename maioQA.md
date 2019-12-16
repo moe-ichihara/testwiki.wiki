@@ -1,5 +1,9 @@
 <a id="mokuji"></a>
 
+**《注意》** ここに記載された情報を社外の人に伝える場合は、慎重にお願いします
+
+---
+
 - **maio について**
     - <a href="#cache">キャッシュについて</a>
         - <a href="#cache-1">キャッシュされる動画の数は各ゾーン毎にいくつですか</a>
@@ -50,9 +54,9 @@
     - <a href="#Support-1">ヒアリングシート</a>
     - <a href="#Support-2">技術的なお問い合わせはmaio techサポートフォームへ</a>
 
-## maio について
+## ❏ maio について
 
-### <a id="cache">キャッシュについて</a>
+## <a id="cache">キャッシュについて</a>
 
 #### <a id="cache-1">Q. キャッシュされる動画の数は各ゾーン毎にいくつですか</a>
 - 各ゾーン毎に基本は1つです。ACPの [ゾーン情報] - [広告キャッシュ数] にて設定されています。
@@ -71,7 +75,7 @@
 
 <a href="#mokuji">▲ Page Top</a>
 
-### <a id="playback">再生について</a>
+## <a id="playback">再生について</a>
 
 #### <a id="playback-1">Q. 有効期限切れの動画を再生してしまう事はありますか</a>
 - 再生する直前に、動画の有効期限をチェックします。期限の切れた動画は再生せず、新しい動画を取得します。
@@ -84,7 +88,7 @@
 
 <a href="#mokuji">▲ Page Top</a>
 
-### <a id="download">動画のダウンロードについて</a>
+## <a id="download">動画のダウンロードについて</a>
 
 #### <a id="download-1">Q. 再生する前に新しい動画を取得しますか</a>
 - 既にダウンロードされている動画を使用します。
@@ -102,7 +106,7 @@
 
 <a href="#mokuji">▲ Page Top</a>
 
-### <a id="Maio-Other">その他</a>
+## <a id="Maio-Other">その他</a>
 
 #### <a id="Maio-Other-1">Q. iOS／Androidの対応OSバージョンを教えてください</a>
 - iOS 8.0+ (Xcode 9+)
@@ -131,9 +135,9 @@
 
 <a href="#mokuji">▲ Page Top</a>
 
-## maio の実装
+## ❏ maio の実装
 
-### <a id="Implementation">実装方法</a>
+## <a id="Implementation">実装方法</a>
 
 #### <a id="Implementation-1">Q. maioを簡単に実装する方法を教えてください</a>
 - Quickstart をご確認ください。
@@ -153,7 +157,7 @@
 
 <a href="#mokuji">▲ Page Top</a>
 
-### <a id="Listener">リスナー(デリゲート)</a>
+## <a id="Listener">リスナー(デリゲート)</a>
 
 #### <a id="Listener-1">Q. canShowがTrueになりません</a>
 - canShow がTrueにならない理由は以下の通りです
@@ -180,7 +184,7 @@
 
 <a href="#mokuji">▲ Page Top</a>
 
-### <a id="iOS">iOS</a>
+## <a id="iOS">iOS</a>
 
 #### <a id="iOS-1">Q. 再生時にエラーが出て再生できません</a>
 - 下記のようなエラーが出ていたら、`-ObjC`の追加が必要です。
@@ -195,7 +199,7 @@
 
 <a href="#mokuji">▲ Page Top</a>
 
-### <a id="Unity">Unity</a>
+## <a id="Unity">Unity</a>
 
 #### <a id="Unity-1">Q. リワード処理がAndroidでだけ呼ばれません</a>
 - maio Android SDKの既知の事象で、イベントハンドラがメインスレッドで呼ばれないというものがございます。
@@ -222,7 +226,7 @@
 
 <a href="#mokuji">▲ Page Top</a>
 
-### <a id="Multiple">複数メディアID</a>
+## <a id="Multiple">複数メディアID</a>
 
 #### <a id="Multiple-1">Q. 複数メディアIDとなるパターンと実装方法を教えてください</a>
 - maioを複数経路で実装するガイド
@@ -244,7 +248,7 @@
 
 <a href="#mokuji">▲ Page Top</a>
 
-### <a id="Implementation-Other">その他</a>
+## <a id="Implementation-Other">その他</a>
 
 #### <a id="Implementation-Other-1">Q. テストに使用できるメディアIDとゾーンIDはありますか</a>
 - Android
@@ -281,7 +285,7 @@
 
 <a href="#mokuji">▲ Page Top</a>
 
-## <a id="AdMob">AdMob</a>
+## <a id="AdMob">❏ AdMob</a>
 
 #### <a id="AdMob-1">Q. AdMobでmaioを配信する方法を教えてください</a>
 - maioはAdMobと正式連携しております。AdMobの連携ガイドをご確認ください
@@ -360,7 +364,7 @@ dependencies {
 
 <a href="#mokuji">▲ Page Top</a>
 
-## <a id="MoPub">MoPub</a>
+## <a id="MoPub">❏ MoPub</a>
 
 #### <a id="MoPub-1">Q. MoPubでmaioを配信する方法を教えてください</a>
 - MoPubでmaioを配信する為のアダプターをご用意しております。
@@ -375,7 +379,7 @@ dependencies {
 
 <a href="#mokuji">▲ Page Top</a>
 
-## <a id="Support">お問い合わせを頂いたら</a>
+## <a id="Support">❏ お問い合わせを頂いたら</a>
 
 #### <a id="Support-1">ヒアリングシート</a>
 以下の内容を可能でしたら頂いてください
